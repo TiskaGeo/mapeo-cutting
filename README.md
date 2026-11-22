@@ -66,6 +66,12 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
 - **Excel de salida** con tres hojas: Resumen, Hallazgos y Datos marcados (celdas en rojo o amarillo).
 - **Umbrales editables** desde "Reglas y umbrales".
 
+### ☁️ Cuenta y sincronización
+- **Cuenta gratuita** con correo y contraseña. Cada usuario ve solo sus datos.
+- **Sincroniza entre dispositivos** (tablet, computador): registros de cutting y sondajes, fotos de minerales, colores elegidos, práctica, ajustes y hallazgos revisados.
+- **Funciona sin internet:** los cambios se guardan en el dispositivo y se suben solos al reconectar. La sesión se mantiene sin señal después del primer ingreso.
+- **Sin cuenta** Maptik funciona igual, solo en ese dispositivo.
+
 ### 🎨 Interfaz
 - **Tema claro y oscuro,** con acento color cobre, y **modo terreno** de alto contraste para usar al sol.
 - **Aviso de nueva versión** con sus novedades; se actualiza con un toque.
@@ -97,6 +103,7 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
 |---|---|
 | `index.html` | La aplicación completa (interfaz, datos y lógica en un solo archivo) |
 | `version.json` | Número de versión y novedades (para el aviso de actualización) |
+| `cloud.js` | Conexión con la cuenta y la sincronización (Firebase) |
 | `sw.js` | *Service worker*: guarda la app en la tablet para que funcione offline |
 | `manifest.webmanifest` | Nombre, ícono y colores de la app instalada |
 | `icon-*.png` | Íconos de la app |
