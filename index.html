@@ -495,9 +495,93 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .cfg-grid small{display:block;color:var(--muted);font-size:12px}
 @media (max-width:1100px){.val-grid{grid-template-columns:1fr}.cat-grid{grid-template-columns:repeat(3,1fr)}.val-kpis{grid-template-columns:repeat(2,1fr)}.vd-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.val-tbl th:nth-child(2),.val-tbl td:nth-child(2){display:none}.cat-grid{grid-template-columns:repeat(2,1fr)}}
+.val-kpis{grid-template-columns:repeat(5,1fr)}
+.val-kpis .res.r .v{color:var(--info)}
+.cat-grid{grid-template-columns:repeat(6,1fr)}
+.val-tbl .rv{opacity:.6} .val-tbl .rv small{color:var(--ok)}
+.val-tbl tr.is-rev td{opacity:.75}
+.vd-iss > div.rv{opacity:.7}
+.vd-iss > div{align-items:center}
+@media (max-width:1100px){.val-kpis{grid-template-columns:repeat(3,1fr)}}
+.int-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px}
+.int-card b{font-size:15px}
+.int-scale{display:flex;gap:10px;flex-wrap:wrap}
+.int{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13px}
+.int b{font-family:var(--mono);font-size:15px}
+.int span{color:var(--text-2)}
+.int .dots{display:flex;gap:3px}
+.int .dots i{width:7px;height:16px;border-radius:3px;background:var(--surface-3);border:1px solid var(--line-2)}
+.int .dots i.on{background:var(--accent);border-color:var(--accent)}
+.int .rs{width:30px;height:12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+/* ===== v7 ===== */
+/* Modo terreno: alto contraste, texto grande */
+html[data-field="1"]{--bg:#FFFFFF;--bg-2:#F2F2F2;--surface:#FFFFFF;--surface-2:#F4F4F4;--surface-3:#E6E6E6;--line:#8C8C8C;--line-2:#5A5A5A;--text:#000000;--text-2:#111111;--muted:#3A3A3A;--accent:#9A4A1C;--accent-2:#7A3A14;--accent-ink:#FFFFFF;--accent-weak:rgba(154,74,28,.12);--accent-line:#9A4A1C;--ok:#1C6B3C;--warn:#8A5A00;--err:#B0281A;--info:#1F4F86;--shadow:none;--grid-dot:transparent;--s-pex:#A2471B;--s-ht:#1F55A0;--s-est:#A2471B;--s-det:#1F55A0;--s-ori:#1E6E40;color-scheme:light}
+html[data-field="1"] body{font-size:16.5px;font-weight:500}
+html[data-field="1"] .card{border-width:1.5px}
+html[data-field="1"] .btn,html[data-field="1"] .chip,html[data-field="1"] .seg button{min-height:48px;font-size:15px}
+html[data-field="1"] .input{height:50px;font-size:16px;border-width:1.5px}
+html[data-field="1"] .nav-btn{font-size:12.5px;font-weight:600}
+html[data-field="1"] .topbar h1{font-size:22px}
+html[data-field="1"] .tag,html[data-field="1"] .hint,html[data-field="1"] small{color:#222!important}
+#fieldBtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.topbar .icon-btn{flex-shrink:0}
+/* Splash */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity .45s var(--ease)}
+.splash.out{opacity:0;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:14px;animation:spIn .6s var(--ease) both}
+.sp-in svg{filter:drop-shadow(0 8px 24px rgba(201,139,99,.35))}
+.sp-p{animation:spP .9s ease-in-out infinite alternate}
+.sp-t{font-family:var(--mono);font-weight:600;letter-spacing:.35em;color:var(--accent);font-size:15px;padding-left:.35em}
+@keyframes spIn{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spP{from{opacity:.35}to{opacity:1}}
+/* Entrada de tarjetas */
+.rise{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.btn:active,.chip:active,.seg button:active,.nav-btn:active,.icon-btn:active,.presets button:active,.cat:active{transform:scale(.96)}
+.btn,.chip,.icon-btn,.cat,.presets button{transition:transform .12s var(--ease),background .18s,border-color .18s,color .18s,box-shadow .18s}
+.btn.primary{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn.primary:hover{box-shadow:0 8px 22px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.nav-btn svg{transition:transform .25s var(--ease)}
+.nav-btn.active svg{transform:translateY(-1px) scale(1.08)}
+.card{transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
+.mineral:hover,.zone:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(0,0,0,.35)}
+.chart-wrap svg path{transform-box:fill-box;transform-origin:bottom;animation:grow .6s var(--ease) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.modal-b .news{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.news li{padding:10px 12px 10px 36px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);position:relative;font-size:13.5px;animation:rise .45s var(--ease) both;animation-delay:calc(var(--i) * 50ms)}
+.news li::before{content:"✦";position:absolute;left:13px;top:9px;color:var(--accent)}
+.toast{box-shadow:0 12px 32px rgba(0,0,0,.3)}
+/* Aviso de actualización */
+.upd{position:fixed;left:50%;bottom:22px;z-index:85;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--accent-line);box-shadow:0 18px 48px rgba(0,0,0,.35);transform:translate(-50%,140%);transition:transform .45s var(--ease);max-width:calc(100vw - 32px)}
+.upd.show{transform:translate(-50%,0)}
+.upd-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-weak);color:var(--accent);flex-shrink:0}
+.upd-ic svg{width:20px;height:20px}
+.upd-t{display:flex;flex-direction:column;min-width:0}
+.upd-t small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}
+/* Compartir y respaldo */
+.share-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.btn.share{min-height:50px}
+.btn.share svg{width:19px;height:19px}
+.btn.share.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.btn.share.wa:hover{filter:brightness(1.05)}
+.bk-state{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+.bk-auto{display:flex;flex-direction:column;gap:8px}
+.bk-line{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13px}
+.bk-line svg{width:18px;height:18px;color:var(--accent);margin-top:1px}
+.bk-line.warn{border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.bk-line.warn svg{color:var(--warn)}
+.bk-line small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.set-ver{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.set-ver .mono{margin-right:auto}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.status{white-space:nowrap}
+@media (max-width:1100px){.status #clock{display:none}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash"><div class="sp-in"><svg width="64" height="64" viewBox="0 0 32 32" fill="none"><rect x="4" y="3" width="24" height="26" rx="5" stroke="var(--accent)" stroke-width="2"/><rect x="8" y="7" width="16" height="18" rx="2.5" fill="var(--accent-weak)"/><path class="sp-p" d="M11 11l2-1 1.5 1.6-1 1.8-2.2-.4z M18 14l2.4-.6 1 1.8-1.6 1.5-1.9-1z M12 19l1.8-.9 1.4 1.4-.9 1.7-2-.5z M19 20.5l1.5-.4.8 1.2-1 1-1.4-.6z" fill="var(--accent)"/></svg><div class="sp-t">MAPTIK</div></div></div>
+<div class="upd" id="upd" hidden></div>
 <div class="app">
   <nav class="rail" aria-label="Secciones">
     <div class="brand" title="Maptik">
@@ -512,7 +596,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
     <div class="spacer"></div>
     <button class="install-btn" id="installBtn">Instalar app</button>
     <button class="icon-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"></button>
-    <div class="ver">v6</div>
+    <div class="ver">v7</div>
   </nav>
 
   <main>
@@ -523,6 +607,8 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
       </div>
       <div class="grow"></div>
       <div class="status"><span class="dot" id="netDot"></span><span class="txt" id="netTxt">En línea</span><span id="clock"></span></div>
+      <button class="icon-btn" id="fieldBtn" title="Modo terreno (alto contraste)" aria-label="Modo terreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></svg></button>
+      <button class="icon-btn" id="setBtn" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     </header>
 
     <div class="views">
@@ -654,12 +740,13 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
       <!-- ============ MINERALES ============ -->
       <section class="view" id="view-min">
         <div class="toolbar">
-          <div class="seg" id="minTabs"><button data-t="sulf">Sulfuros</button><button data-t="ox">Óxidos de cobre</button></div>
+          <div class="seg" id="minTabs"><button data-t="sulf">Sulfuros de Cu</button><button data-t="ox">Óxidos de Cu</button><button data-t="lim">Limonitas</button><button data-t="mo">Moly y Blenda</button></div>
           <div class="grow" style="flex:1"></div>
           <span class="tag"><i style="background:var(--accent)"></i>Datos: mindat.org</span>
         </div>
+        <div id="minNote"></div>
         <div class="min-grid" id="minGrid"></div>
-        <div class="source">Color, raya, brillo, dureza, densidad, sistema cristalino y % Cu desde las fichas de mindat.org. Las paletas son una representación aproximada del color característico; los “tips de terreno” son guías de reconocimiento en cutting. Toca una tarjeta para ver el detalle y agregar tus fotos (quedan guardadas en la tablet).</div>
+        <div class="source">Color, raya, brillo, dureza, densidad, sistema cristalino y % del metal principal (Cu, Fe, Mo o Zn) desde las fichas de mindat.org. Las paletas son una representación aproximada del color característico; los “tips de terreno” son guías de reconocimiento en cutting. Toca una tarjeta para ver el detalle y agregar tus fotos (quedan guardadas en la tablet).</div>
       </section>
 
       <!-- ============ REGISTRO ============ -->
@@ -729,6 +816,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
                   <label for="regObs">Observaciones del día (opcional)</label>
                   <textarea class="input" id="regObs" rows="2" placeholder="Ej.: nivel, banco, comentarios…"></textarea>
                 </div>
+                <div class="share-row">
+                  <button class="btn share wa" id="shWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.8 9.8 0 00-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1012 2.2zm0 17.8a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.6 6.6 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</button>
+                  <button class="btn share" id="shMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>Correo</button>
+                  <button class="btn share" id="shMore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>Más…</button>
+                </div>
                 <div class="row" style="margin-top:12px">
                   <button class="btn primary" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Copiar reporte</button>
                   <button class="btn ghost danger" id="clearDay">Borrar día</button>
@@ -761,12 +853,16 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
               </div>
             </div>
             <div class="card">
-              <div class="card-h"><h3>Respaldo</h3><span class="hint">guarda una copia fuera de la tablet</span></div>
-              <div class="card-b row">
-                <button class="btn sm" id="expCsv">Exportar CSV</button>
-                <button class="btn sm" id="expJson">Respaldo (.json)</button>
-                <button class="btn sm ghost" id="impJson">Restaurar respaldo</button>
-                <input type="file" id="impFile" accept="application/json,.json" hidden>
+              <div class="card-h"><h3>Respaldo</h3><div style="flex:1"></div><span class="bk-state" id="bkState"></span></div>
+              <div class="card-b">
+                <div class="bk-auto" id="bkAuto"></div>
+                <div class="row" style="margin-top:12px">
+                  <button class="btn sm primary" id="expJson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Respaldo completo</button>
+                  <button class="btn sm" id="bkSnaps">Copias automáticas</button>
+                  <button class="btn sm" id="expCsv">Exportar CSV</button>
+                  <button class="btn sm ghost" id="impJson">Restaurar archivo</button>
+                  <input type="file" id="impFile" accept="application/json,.json" hidden>
+                </div>
               </div>
             </div>
           </div>
@@ -791,11 +887,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 
         <div id="valBody" hidden>
           <div class="card val-filters">
-            <div class="field"><label>Geólogo (Creado por)</label><select class="input" id="vfUser"></select></div>
+            <div class="field"><label>Geólogo (Modificado por)</label><select class="input" id="vfUser"></select></div>
             <div class="field"><label>Desde</label><input type="date" class="input" id="vfFrom"></div>
             <div class="field"><label>Hasta</label><input type="date" class="input" id="vfTo"></div>
             <div class="field" style="flex:1;min-width:200px"><label>Buscar muestra</label><input class="input mono" id="vfId" placeholder="PEX100041681" autocomplete="off"></div>
-            <div class="field"><label>Mostrar</label><div class="seg" id="vfSev"><button data-v="all">Todas</button><button data-v="err">Errores</button><button data-v="warn">Advertencias</button><button data-v="ok">Correctas</button></div></div>
+            <div class="field"><label>Mostrar</label><div class="seg" id="vfSev"><button data-v="all">Todas</button><button data-v="err">Errores</button><button data-v="warn">Advertencias</button><button data-v="rev">Revisadas</button><button data-v="ok">Correctas</button></div></div>
           </div>
 
           <div class="val-kpis" id="valKpis"></div>
@@ -816,12 +912,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
           </div>
 
           <div class="card" style="margin-top:18px">
-            <div class="card-h"><h3>Muestras</h3><span class="hint" id="valCount"></span></div>
+            <div class="card-h" style="flex-wrap:wrap"><h3>Muestras</h3><span class="hint" id="valCount"></span><div style="flex:1"></div><button class="btn sm primary" id="valBulk" hidden></button></div>
             <div class="tbl-wrap"><table class="tbl val-tbl"><thead><tr><th>Muestra</th><th>Fecha</th><th>Alteración</th><th>Mineralización</th><th>Hallazgos</th></tr></thead><tbody id="valRows"></tbody></table></div>
             <div class="row" style="justify-content:center;padding:14px"><button class="btn" id="valMore" hidden>Mostrar más</button></div>
           </div>
         </div>
-        <div class="val-busy" id="valBusy" hidden><div class="spin"></div><span id="valBusyTxt">Procesando…</span></div>
       </section>
     </div>
   </main>
@@ -831,6 +926,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 <div class="lightbox" id="lightbox"><img id="lbImg" alt=""><div class="row"><button class="btn" id="lbDel" style="color:var(--err)">Eliminar foto</button><button class="btn" id="lbClose">Cerrar</button></div></div>
 <input type="file" id="phFile" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
+<div class="val-busy" id="valBusy" hidden><div class="spin"></div><span id="valBusyTxt">Procesando…</span></div>
 
 <script>!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});</script>
 <script>'use strict';
@@ -952,6 +1048,25 @@ const MINERALES = {
       color: 'Verde, verde azulado, azul, azul negruzco a negro; raramente pardo o amarillo', raya: 'Blanca a verde azulada pálida', rayaHex: '#E2F0EE', brillo: 'Vítreo, céreo, terroso', dureza: '2½ – 3½', dens: '1,93 – 2,4', sist: 'Ortorrómbico',
       pal: [['#38A4A0', 'Verde azulado'], ['#5DB8C8', 'Celeste'], ['#2A8A9A', 'Azul verdoso'], ['#7CC3A6', 'Verde pálido']],
       tip: 'Celeste a verde azulado, aspecto opalino o céreo y fractura concoidea. Baja densidad y dureza. Rellena vetillas y forma costras.' },
+  ],
+  lim: [
+    { id: 'hem', nombre: 'Hematita', abbr: 'Hem', f: 'Fe<sub>2</sub>O<sub>3</sub>', mindat: 1856, el: 'Fe', cu: 69.9,
+      color: 'Gris acero a negro en cristales y masas cristalinas; rojo óxido mate a brillante en material terroso y de grano fino', raya: 'Pardo rojiza (“rojo óxido”); negruzca si tiene Ti', rayaHex: '#8A3A28', brillo: 'Metálico, submetálico, mate, terroso', dureza: '5 – 6', dens: '5,26', sist: 'Trigonal',
+      tip: 'La raya rojo óxido es lo diagnóstico aunque el mineral se vea gris o negro. En cutting aparece como polvo y pátinas rojas sobre los clastos; se separa de la goethita (raya pardo amarillenta) y de la jarosita (amarilla).' },
+    { id: 'goe', nombre: 'Goethita', abbr: 'Gth', f: 'Fe<sup>3+</sup>O(OH)', mindat: 1719, el: 'Fe', cu: 62.9,
+      color: 'Pardo negruzco, pardo amarillento, pardo rojizo', raya: 'Pardo amarillenta, amarillo anaranjado, amarillo ocre', rayaHex: '#B07A2A', brillo: 'Adamantino, sedoso, metálico, mate', dureza: '5 – 5½', dens: '3,3 – 4,3', sist: 'Ortorrómbico',
+      tip: 'Es el componente más común de las “limonitas”. Pardo a pardo amarillento, a veces como seudomorfo de pirita. La raya ocre o pardo amarillenta la separa de la hematita.' },
+    { id: 'jar', nombre: 'Jarosita', abbr: 'Jrs', f: 'KFe<sup>3+</sup><sub>3</sub>(SO<sub>4</sub>)<sub>2</sub>(OH)<sub>6</sub>', mindat: 2078, el: 'Fe', cu: 33.4,
+      color: 'Amarillo ámbar, amarillo pardo a pardo o amarillo claro', raya: 'Amarillo pálido', rayaHex: '#E3CF85', brillo: 'Subadamantino, vítreo, resinoso', dureza: '2½ – 3½', dens: '2,9 – 3,26', sist: 'Trigonal',
+      tip: 'Costras o polvo amarillo ámbar a pardo amarillento, de grano muy fino. Indica oxidación de pirita en ambiente ácido (zona lixiviada). Es más blanda y más amarilla que la goethita.' },
+  ],
+  mo: [
+    { id: 'mo', nombre: 'Molibdenita', abbr: 'Mo', f: 'MoS<sub>2</sub>', mindat: 2746, el: 'Mo', cu: 59.9,
+      color: 'Negro, gris plomo o gris', raya: 'Gris azulada', rayaHex: '#6F7C8F', brillo: 'Metálico', dureza: '1 – 1½', dens: '4,62 – 4,73', sist: 'Hexagonal',
+      tip: 'Láminas hexagonales muy blandas y flexibles, de tono gris plomo azulado, que manchan el dedo o el papel. Se distingue del grafito por el tinte azulado. Típica en vetillas de cuarzo (vetas Qz-Moly).' },
+    { id: 'sph', nombre: 'Blenda (esfalerita)', abbr: 'Sp', f: 'ZnS', mindat: 3727, el: 'Zn', cu: 67.1,
+      color: 'Mayormente pardo claro a oscuro hasta negro; menos común rojo, pardo rojizo, incoloro, azul claro o verde', raya: 'Amarillo pálido a pardo', rayaHex: '#C9B07A', brillo: 'Adamantino, resinoso', dureza: '3½ – 4', dens: '3,9 – 4,1', sist: 'Isométrico',
+      tip: 'Brillo resinoso a adamantino con clivaje perfecto (caras brillantes en los fragmentos). Las variedades ricas en Fe son oscuras, pero la raya es clara, lo que la separa de los sulfuros metálicos.' },
   ]
 };
 
@@ -968,9 +1083,14 @@ const COLORES = {
   mlc: { main: ['#2E9A5C', 'Verde brillante'], cols: [['#2E9A5C', 'Verde brillante', 'Típico'], ['#5CBB85', 'Verde claro', 'Frecuente'], ['#9CC9A2', 'Verde pálido terroso', 'Frecuente'], ['#1D6E43', 'Verde profundo (cristales)', 'Ocasional'], ['#0E3D26', 'Verde muy oscuro a casi negro', 'Raro']] },
   atc: { main: ['#1E6A46', 'Verde esmeralda oscuro'], cols: [['#1E6A46', 'Verde esmeralda oscuro', 'Típico'], ['#2E8A57', 'Verde brillante', 'Frecuente'], ['#0F3A26', 'Verde negruzco', 'Frecuente']] },
   bct: { main: ['#2D8A5A', 'Verde esmeralda'], cols: [['#2D8A5A', 'Verde esmeralda', 'Típico'], ['#3C9C66', 'Verde', 'Frecuente'], ['#62B585', 'Verde claro', 'Frecuente'], ['#163F2B', 'Verde negruzco', 'Ocasional']] },
+  hem: { main: ['#9A3B27', 'Rojo óxido terroso'], cols: [['#9A3B27', 'Rojo óxido terroso', 'Típico'], ['#B24A30', 'Rojo óxido brillante', 'Frecuente'], ['#6E2C22', 'Rojo ladrillo oscuro', 'Frecuente'], ['#5B5F66', 'Gris acero (especular)', 'Ocasional'], ['#1E1E22', 'Negro', 'Ocasional']] },
+  goe: { main: ['#8F5E22', 'Pardo amarillento'], cols: [['#8F5E22', 'Pardo amarillento', 'Típico'], ['#C08A2E', 'Amarillo ocre', 'Frecuente'], ['#7A3F22', 'Pardo rojizo', 'Frecuente'], ['#3A2A1E', 'Pardo negruzco', 'Ocasional']] },
+  jar: { main: ['#C9962E', 'Amarillo ámbar'], cols: [['#C9962E', 'Amarillo ámbar', 'Típico'], ['#B08236', 'Amarillo pardo', 'Frecuente'], ['#D9C06A', 'Amarillo claro', 'Frecuente'], ['#7E5A2A', 'Pardo', 'Ocasional']] },
+  mo: { main: ['#6E7684', 'Gris plomo azulado'], cols: [['#6E7684', 'Gris plomo azulado', 'Típico'], ['#8A8F96', 'Gris', 'Frecuente'], ['#2A2C30', 'Negro', 'Frecuente'], ['#9AA6B8', 'Reflejo gris azulado claro', 'Ocasional']] },
+  sph: { main: ['#5A3A22', 'Pardo oscuro'], cols: [['#5A3A22', 'Pardo oscuro', 'Típico'], ['#8A6038', 'Pardo claro', 'Frecuente'], ['#1F1A17', 'Negro (rica en Fe)', 'Frecuente'], ['#7E3220', 'Rojo pardo', 'Ocasional'], ['#C59A3A', 'Amarillo (“blenda dorada”)', 'Ocasional'], ['#6A7A3A', 'Verde', 'Raro']] },
   ccl: { main: ['#38A39F', 'Verde azulado'], cols: [['#38A39F', 'Verde azulado', 'Típico'], ['#4FAE7C', 'Verde', 'Frecuente'], ['#3C8FC6', 'Azul / celeste', 'Frecuente'], ['#1E3550', 'Azul negruzco', 'Ocasional'], ['#171D26', 'Negro', 'Ocasional'], ['#8A6A48', 'Pardo', 'Ocasional'], ['#C9B458', 'Amarillo', 'Raro']] },
 };
-[...MINERALES.sulf, ...MINERALES.ox].forEach(m => Object.assign(m, COLORES[m.id]));
+Object.values(MINERALES).flat().forEach(m => Object.assign(m, COLORES[m.id]));
 
 /* ============================================================ NAV / THEME */
 const VIEWS = {
@@ -1079,7 +1199,7 @@ const Tray = (() => {
   const GRAIN = { fino: 6.5, medio: 12.5, grueso: 22 };
   const MS = 0.5; // mask scale
   const S = Object.assign({ pct: 10, mode: 'disperso', grano: 'medio', fondo: 'blanco', ref: false, grid: false, seed: 12345 }, store.get('vis.state', {}));
-  let parts = [], refParts = [], measured = 0, P = null;
+  let parts = [], refParts = [], measured = 0, P = null, drawLimit = Infinity, animRaf = 0;
   function readout() { const hide = P && !P.revealed; $('#measured').textContent = hide ? '? %' : fmt(measured * 100, 1) + ' %'; $('#nPart').textContent = hide ? '—' : parts.length.toLocaleString('es-CL'); }
   const cv = $('#tray'); const ctx = cv.getContext('2d');
   const mask = document.createElement('canvas'); mask.width = Math.round(IW * MS); mask.height = Math.round(IH * MS);
@@ -1183,7 +1303,9 @@ const Tray = (() => {
       const p = makeParticle(r2, rb * (0.6 + r2() * 0.8)); p.x = r2() * IW; p.y = r2() * IH; p.tone = r2(); refParts.push(p);
     }
     readout();
-    draw();
+    cancelAnimationFrame(animRaf);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { drawLimit = Infinity; draw(); }
+    else { const t0a = performance.now(), D = 420; const step = now => { const k = Math.min(1, (now - t0a) / D); drawLimit = Math.ceil(parts.length * (1 - Math.pow(1 - k, 3))); draw(); if (k < 1) animRaf = requestAnimationFrame(step); else drawLimit = Infinity; }; animRaf = requestAnimationFrame(step); }
   }
 
   function draw() {
@@ -1216,7 +1338,8 @@ const Tray = (() => {
         ctx.strokeStyle = 'rgba(0,0,0,.06)'; ctx.lineWidth = Math.max(.5, s); ctx.stroke();
       }
     }
-    for (const p of parts) {
+    const lim = Math.min(parts.length, drawLimit);
+    for (let k = 0; k < lim; k++) { const p = parts[k];
       polyPath(ctx, p, s, ix, iy); const v = 14 + p.shade; ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fill();
     }
     if (S.grid && !P) {
@@ -1316,8 +1439,8 @@ const DB = {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((res, rej) => {
       try {
-        const r = indexedDB.open('mapeo-cutting', 1);
-        r.onupgradeneeded = () => { const s = r.result.createObjectStore('fotos', { keyPath: 'id' }); s.createIndex('mineral', 'mineral'); };
+        const r = indexedDB.open('mapeo-cutting', 2);
+        r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains('fotos')) { const s = db.createObjectStore('fotos', { keyPath: 'id' }); s.createIndex('mineral', 'mineral'); } if (!db.objectStoreNames.contains('snaps')) db.createObjectStore('snaps', { keyPath: 'd' }); };
         r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error);
       } catch (e) { rej(e); }
     });
@@ -1343,9 +1466,13 @@ async function resizeImage(file, max = 1600) {
 let MIN_TAB = store.get('min.tab', 'sulf'); let PH_COUNTS = {};
 const MAIN_OV = store.get('min.main', {}); // colores principales elegidos por el usuario
 function mainOf(m) { const h = MAIN_OV[m.id]; const c = h && m.cols.find(c => c[0] === h); return c ? [c[0], c[1]] : m.main; }
-const allMin = () => [...MINERALES.sulf, ...MINERALES.ox];
+const allMin = () => Object.values(MINERALES).flat();
+const MIN_KIND = { sulf: 'Sulfuro de cobre', ox: 'Óxido de cobre', lim: 'Limonita (óxido de hierro)', mo: 'Sulfuro de Mo / Zn' };
+const kindOf = m => Object.keys(MINERALES).find(k => MINERALES[k].includes(m));
 function renderMin() {
   $$('#minTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === MIN_TAB));
+  if (!MINERALES[MIN_TAB]) MIN_TAB = 'sulf';
+  $('#minNote').innerHTML = MIN_TAB === 'mo' ? `<div class="card int-card"><div><div class="eyebrow">Casillas obligatorias en la planilla</div><b>Intensidad de Molibdenita y Blenda</b></div><div class="int-scale">${[['0', 'Ausente', 0], ['1', 'Leve', 1], ['2', 'Moderado', 2], ['3', 'Intenso', 3]].map(([n, l, k]) => `<div class="int"><div class="dots">${[0, 1, 2].map(j => `<i class="${j < k ? 'on' : ''}"></i>`).join('')}</div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>` : MIN_TAB === 'lim' ? `<div class="card int-card"><div><div class="eyebrow">Óxidos de hierro · limonitas</div><b>La raya es la mejor forma de separarlas</b></div><div class="int-scale">${[['#8A3A28', 'Hematita', 'roja'], ['#B07A2A', 'Goethita', 'pardo-amarilla'], ['#E3CF85', 'Jarosita', 'amarillo pálido']].map(([c, n, l]) => `<div class="int"><span class="rs" style="background:${c}"></span><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>` : '';
   $('#minGrid').innerHTML = MINERALES[MIN_TAB].map(m => `
     <article class="card mineral" data-id="${m.id}">
       <div class="palette main" style="background:${mainOf(m)[0]}"><span class="fresh">${MAIN_OV[m.id] ? '★ ' : ''}${esc(mainOf(m)[1])}</span>
@@ -1354,7 +1481,7 @@ function renderMin() {
         <div class="min-title"><h4>${m.nombre}</h4><span class="abbr">${m.abbr}</span></div>
         <div class="formula">${m.f}</div>
         <div class="streak"><span class="s" style="background:${m.rayaHex}"></span><span class="t"><small>Raya</small>${esc(m.raya)}</span>
-          <span class="cu"><b>${m.cu ? (m.cuVar ? '~' : '') + fmt(m.cu, 1) : '0'}%</b><small>CU</small></span></div>
+          <span class="cu"><b>${m.cu ? (m.cuVar ? '~' : '') + fmt(m.cu, 1) : '0'}%</b><small>${(m.el || 'Cu').toUpperCase()}</small></span></div>
         <div class="props">
           <div><div class="k">Dureza</div><div class="v">${m.dureza}</div></div>
           <div><div class="k">Densidad</div><div class="v">${m.dens} g/cm³</div></div>
@@ -1385,7 +1512,7 @@ async function openMineral(m, scrollPhotos) {
   CUR_MIN = m;
   const modal = $('#modal'); modal.className = 'modal';
   modal.innerHTML = `
-    <div class="modal-h"><div><div class="eyebrow">${MINERALES.sulf.includes(m) ? 'Sulfuro' : 'Óxido de cobre'} · mindat #${m.mindat}</div><h3>${m.nombre} <span class="abbr" style="vertical-align:3px;margin-left:6px">${m.abbr}</span></h3></div><div style="flex:1"></div>
+    <div class="modal-h"><div><div class="eyebrow">${MIN_KIND[kindOf(m)]} · mindat #${m.mindat}</div><h3>${m.nombre} <span class="abbr" style="vertical-align:3px;margin-left:6px">${m.abbr}</span></h3></div><div style="flex:1"></div>
       <button class="icon-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="modal-b">
       <div id="colSec"></div>
@@ -1398,7 +1525,7 @@ async function openMineral(m, scrollPhotos) {
           <span class="k">Dureza (Mohs)</span><span>${m.dureza}</span>
           <span class="k">Densidad</span><span>${m.dens} g/cm³</span>
           <span class="k">Sistema</span><span>${m.sist}</span>
-          <span class="k">Cobre</span><span class="mono" style="color:var(--accent);font-weight:600">${m.cu ? (m.cuVar ? '~' + fmt(m.cu, 1) + ' % (variable)' : fmt(m.cu, 1) + ' %') : '0 %'}${m.extra ? ' · ' + m.extra : ''}</span>
+          <span class="k">${({ Fe: 'Hierro', Mo: 'Molibdeno', Zn: 'Zinc' })[m.el] || 'Cobre'}</span><span class="mono" style="color:var(--accent);font-weight:600">${m.cu ? (m.cuVar ? '~' + fmt(m.cu, 1) + ' % (variable)' : fmt(m.cu, 1) + ' %') : '0 %'}${m.extra ? ' · ' + m.extra : ''}</span>
         </div>
         <div class="stack" style="gap:12px">
           <div class="tip"><b>Tip de terreno · </b>${esc(m.tip)}</div>
@@ -1814,18 +1941,6 @@ $('#expCsv').addEventListener('click', () => {
   });
   download(`maptik-registro-${todayISO()}.csv`, '﻿' + rows.join('\n'), 'text/csv'); toast('CSV exportado');
 });
-$('#expJson').addEventListener('click', () => { cleanEmpty(); download(`maptik-respaldo-${todayISO()}.json`, JSON.stringify({ app: 'maptik', v: 2, data: REG }, null, 1), 'application/json'); toast('Respaldo descargado'); });
-$('#impJson').addEventListener('click', () => $('#impFile').click());
-$('#impFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    const j = JSON.parse(await f.text()); const data = j.data || j; let n = 0; // acepta respaldos antiguos (mapeo-cutting v1)
-    if (!await confirmBox('¿Restaurar respaldo?', `Se combinarán ${Object.keys(data).length} días con tu historial. Si un día ya existe, se reemplaza por el del respaldo.`, 'Restaurar')) return;
-    for (const d in data) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Array.isArray(data[d].ranges)) { REG[d] = data[d]; n++; }
-    saveReg(); renderRanges(); renderSonds(); toast(`${n} días restaurados`);
-  } catch (err) { toast('Archivo de respaldo no válido'); }
-});
-
 
 /* ============================================================ PRÁCTICA DE ESTIMACIÓN */
 const PR = Object.assign({ range: 30, grano: 'azar', mode: 'disperso' }, store.get('prac.cfg', {}));
@@ -2013,7 +2128,7 @@ const VCore = (() => {
     s = s.replace(/\s/g, ''); if (s.includes(',') && !s.includes('.')) s = s.replace(',', '.'); else s = s.replace(/,/g, '');
     const n = Number(s); return isFinite(n) ? n : null;
   };
-  const DEF = { cuDiff: 0.2, asDiff: 0.2, qsMin: 20, qsMax: 80, cut309: 0.8, ksPI: 30, svPI: 10, veta312: 40, ts: 1.0, pyPirita: 80 };
+  const DEF = { cmh305: 50, cuDiff: 0.2, asDiff: 0.2, qsMin: 20, qsMax: 80, cut309: 0.8, ksPI: 30, svPI: 10, veta312: 40, ts: 1.0, pyPirita: 80 };
 
   /* ---------- lectura de archivos ---------- */
   function parseCSV(text) {
@@ -2067,7 +2182,7 @@ const VCore = (() => {
 
   /* ---------- columnas ---------- */
   const COLS = {
-    fecha: ['fechacreacion'], creado: ['creadopor'], idnum: ['idmuestra'], idtxt: ['idmuestra'],
+    fecha: ['fechamodificacion'], creado: ['modificadopor'], fecha0: ['fechacreacion'], creado0: ['creadopor'], idnum: ['idmuestra'], idtxt: ['idmuestra'],
     alteracion: ['alteracion'], mineralizacion: ['mineralizacion'], zona: ['zonamineral'],
     sv: ['sv'], ksil: ['ksil'], qs: ['qs'], qscp: ['qscp'], pf: ['pf'], cmh: ['cmh'], dil: ['dilusion', 'dilucion'], arc: ['arcillaselec'], ser: ['sericitaselec'], sumaAlt: ['sumaalte'],
     veta: ['vetaqz'], ts: ['sulfuros'], bo: ['bo'], cpy: ['cpy'], dig: ['dig'], cc: ['cc'], cov: ['cov'], enar: ['enar'], py: ['py'], tenn: ['tenn'], suma100: ['suma100'],
@@ -2080,7 +2195,7 @@ const VCore = (() => {
     const H = header.map(h => nrm(h)); const M = {}; const used = new Set();
     const find = (keys, from = 0, exact = true) => { for (let i = from; i < H.length; i++) if (!used.has(i) && keys.includes(H[i])) return i; return -1; };
     // orden importa: CMH/Dilusion de alteración son los primeros; los de dilución vienen después
-    const order = ['fecha', 'creado', 'sv', 'ksil', 'qs', 'qscp', 'pf', 'cmh', 'dil', 'arc', 'ser', 'sumaAlt', 'zona', 'alteracion', 'mineralizacion', 'veta', 'ts', 'bo', 'cpy', 'dig', 'cc', 'cov', 'enar', 'py', 'tenn', 'empCu', 'empAs', 'suma100', 'moly', 'blenda'];
+    const order = ['fecha0', 'creado0', 'fecha', 'creado', 'sv', 'ksil', 'qs', 'qscp', 'pf', 'cmh', 'dil', 'arc', 'ser', 'sumaAlt', 'zona', 'alteracion', 'mineralizacion', 'veta', 'ts', 'bo', 'cpy', 'dig', 'cc', 'cov', 'enar', 'py', 'tenn', 'empCu', 'empAs', 'suma100', 'moly', 'blenda'];
     order.forEach(k => { const i = find(COLS[k]); if (i >= 0) { M[k] = i; used.add(i); } });
     // ID numérico (primer ID_Muestra) e ID con prefijo ("ID Muestra")
     const ids = H.map((h, i) => h === 'idmuestra' ? i : -1).filter(i => i >= 0);
@@ -2090,6 +2205,7 @@ const VCore = (() => {
     const after = M.blenda >= 0 ? M.blenda : 0;
     ['dCmh', 'dFor', 'dEle', 'dShot'].forEach(k => { const i = find(COLS[k], after); if (i >= 0) { M[k] = i; used.add(i); } });
     ['cut', 'as'].forEach(k => { const i = find(COLS[k], after); if (i >= 0) { M[k] = i; used.add(i); } });
+    if (M.fecha == null || M.fecha < 0) M.fecha = M.fecha0 ?? -1; if (M.creado == null || M.creado < 0) M.creado = M.creado0 ?? -1;
     const missing = REQ.filter(k => M[k] == null || M[k] < 0).map(k => LABEL[k] || k);
     return { M, missing };
   }
@@ -2105,13 +2221,14 @@ const VCore = (() => {
     '206': ['py', ['cc', 'cov'], null],
   };
   const MX_NAME = { '208': 'Pirita / Covelina', '209': 'Pirita / Calcosina (Digenita)', '220': 'Pirita / Enargita', '210': 'Pirita / Bornita', '211': 'Pirita > Calcopirita (Ts > 1%)', '218': 'Pirita > Calcopirita (Ts < 1%)', '219': 'Calcopirita > Pirita (Ts > 1%)', '217': 'Calcopirita > Pirita (Ts < 1%)', '214': 'Calcopirita > Bornita (Ts > 1%)', '216': 'Calcopirita > Bornita (Ts < 1%)', '213': 'Bornita > Calcopirita (Ts > 1%)', '215': 'Bornita > Calcopirita (Ts < 1%)', '212': 'Pirita', '206': 'Py-Cc sec (± Cv sec)' };
-  const ALT_NAME = { '301': 'QSP', '303': 'Cuarzo-Sericita Transición', '307': 'Potásico Intenso', '309': 'Potásico Intenso Relicto', '312': 'Vetas de Cuarzo-Moly (>40%)', '318': 'Potásico de Fondo', '305': 'Clorítico' };
+  const ALT_NAME = { '305': 'Clorítico', '301': 'QSP', '303': 'Cuarzo-Sericita Transición', '307': 'Potásico Intenso', '309': 'Potásico Intenso Relicto', '312': 'Vetas de Cuarzo-Moly (>40%)', '318': 'Potásico de Fondo', '305': 'Clorítico' };
   const fc = v => String(v).replace('.', ',');
   const code = s => { const m = String(s || '').trim().match(/^(-?\d+)/); return m ? m[1] : ''; };
   const f1 = v => v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString('es-CL');
   const f3 = v => v == null ? '—' : (Math.round(v * 1000) / 1000).toLocaleString('es-CL');
 
   function suggestAlt(a, cfg) {
+    if (a.cmh >= cfg.cmh305) return '305';
     if (a.qs >= 80 && a.cut != null) return a.cut >= cfg.cut309 ? '309' : '301';
     if (a.qs >= cfg.qsMin && a.qs <= cfg.qsMax) return '303';
     if (a.qs < cfg.qsMin) return (a.ks >= cfg.ksPI || a.sv >= cfg.svPI) ? '307' : '318';
@@ -2134,7 +2251,7 @@ const VCore = (() => {
     const ac = code(altTxt), mc = code(mxTxt);
     const dil = n('dil') || 0, base = 100 - dil;
     const pct = k => base > 0 ? (n(k) || 0) / base * 100 : 0;
-    const A = { qs: pct('qs') + pct('qscp'), ks: pct('ksil'), sv: pct('sv'), pf: pct('pf'), cut: n('cut'), veta: n('veta') };
+    const A = { qs: pct('qs') + pct('qscp'), ks: pct('ksil'), sv: pct('sv'), pf: pct('pf'), cmh: pct('cmh'), cut: n('cut'), veta: n('veta') };
     const ts = n('ts');
     const V = {}; MKEYS.forEach(k => V[k] = n(k) || 0);
     const info = { altCode: ac, mxCode: mc, A, V, ts, dil };
@@ -2144,6 +2261,11 @@ const VCore = (() => {
     if (!mxTxt) add('err', 'Completitud', 'Mineralización vacía', 'La casilla Mineralizacion está vacía', ['mineralizacion']);
     if (!String(g('moly')).trim()) add('err', 'Completitud', 'Molibdenita vacía', 'Debe indicar la intensidad de molibdenita (0 a 3)', ['moly']);
     if (!String(g('blenda')).trim()) add('err', 'Completitud', 'Blenda vacía', 'Debe indicar la intensidad de blenda (0 a 3)', ['blenda']);
+
+    /* Casillas obsoletas */
+    const arc = n('arc') || 0, ser = n('ser') || 0;
+    if (arc > 0 || ser > 0) add('warn', 'Obsoletas', 'Arcilla/Sericita Selec con valor', `Arcilla Selec = ${f1(arc)} · Sericita Selec = ${f1(ser)} (casillas obsoletas)`, ['arc', 'ser']);
+    if (V.tenn > 0) add('warn', 'Obsoletas', 'Tennantita con valor', `Tenn = ${f1(V.tenn)}% (mineral obsoleto en el mapeo)`, ['tenn']);
 
     /* Sumas */
     const altSum = ['sv', 'ksil', 'qs', 'qscp', 'pf', 'cmh', 'dil', 'arc', 'ser'].reduce((s, k) => s + (n(k) || 0), 0);
@@ -2174,6 +2296,7 @@ const VCore = (() => {
         if (A.qs >= cfg.qsMin) add('err', 'Alteración', `318 requiere QS < ${fc(cfg.qsMin)}%`, qsTxt, ['alteracion', 'qs', 'qscp', 'dil']);
         if (A.ks >= cfg.ksPI || A.sv >= cfg.svPI) add('err', 'Alteración', `318 requiere KSIL < ${fc(cfg.ksPI)}% y SV < ${fc(cfg.svPI)}%`, `KSIL = ${f1(A.ks)}% · SV = ${f1(A.sv)}% → correspondería 307`, ['alteracion', 'ksil', 'sv']);
       }
+      if (ac === '305' && !(A.cmh >= cfg.cmh305)) add('err', 'Alteración', `305 requiere CMH ≥ ${fc(cfg.cmh305)}%`, `CMH sin dilución = ${f1(A.cmh)}% · ${qsTxt}`, ['alteracion', 'cmh', 'dil']);
       if (ac === '312' && !((A.veta || 0) >= cfg.veta312)) add('err', 'Alteración', `312 requiere vetas Qz ≥ ${fc(cfg.veta312)}%`, `%Veta QZ = ${f1(A.veta)}%`, ['alteracion', 'veta']);
       if (!['301', '303', '307', '309', '312', '318', '305', '-9'].includes(ac)) add('warn', 'Alteración', 'Código de alteración no reconocido', `“${altTxt}” no está en las tablas`, ['alteracion']);
     }
@@ -2300,13 +2423,17 @@ const VCore = (() => {
 if (typeof module !== 'undefined') module.exports = VCore;
 </script>
 <script>/* ============================================================ VALIDAR (UI) */
-const VAL = { rows: null, R: null, name: '', cfg: Object.assign({}, VCore.DEF, store.get('val.cfg', {})), f: { user: '', from: '', to: '', id: '', sev: 'all', cat: '', rule: '' }, shown: 60 };
+const VAL = { rev: store.get('val.rev', {}), rows: null, R: null, name: '', cfg: Object.assign({}, VCore.DEF, store.get('val.cfg', {})), f: { user: '', from: '', to: '', id: '', sev: 'all', cat: '', rule: '' }, shown: 60 };
 const SEVN = { err: 'Error', warn: 'Advertencia', info: 'Info' };
-const CATS = ['Completitud', 'Sumas', 'Alteración', 'Mineralización', 'Leyes'];
-const CAT_COL = { 'Completitud': 'var(--err)', 'Sumas': 'var(--warn)', 'Alteración': 'var(--accent)', 'Mineralización': 'var(--info)', 'Leyes': 'var(--ok)' };
+const CATS = ['Completitud', 'Sumas', 'Alteración', 'Mineralización', 'Leyes', 'Obsoletas'];
+const CAT_COL = { 'Obsoletas': 'var(--muted)', 'Completitud': 'var(--err)', 'Sumas': 'var(--warn)', 'Alteración': 'var(--accent)', 'Mineralización': 'var(--info)', 'Leyes': 'var(--ok)' };
 const busy = (on, t) => { $('#valBusy').hidden = !on; if (t) $('#valBusyTxt').textContent = t; };
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
-const statusOf = r => r.issues.some(i => i.sev === 'err') ? 'err' : r.issues.some(i => i.sev === 'warn') ? 'warn' : 'ok';
+const rkey = (r, i) => r.id + '|' + i.regla;
+const isRev = (r, i) => !!VAL.rev[rkey(r, i)];
+const pend = r => r.issues.filter(i => i.sev !== 'info' && !isRev(r, i));
+const statusOf = r => { const p = pend(r); return p.some(i => i.sev === 'err') ? 'err' : p.some(i => i.sev === 'warn') ? 'warn' : r.issues.some(i => i.sev !== 'info') ? 'rev' : 'ok'; };
+function setRev(list, on) { const t = Date.now(); list.forEach(([r, i]) => { const k = rkey(r, i); if (on) VAL.rev[k] = t; else delete VAL.rev[k]; }); store.set('val.rev', VAL.rev); if (VAL.R) VAL.R.res.forEach(r => r.st = statusOf(r)); }
 
 async function valLoad(file) {
   if (!file) return;
@@ -2342,21 +2469,23 @@ function valBase() { // filtros de geólogo / fecha / ID (sin severidad ni categ
 }
 function valFiltered(base) {
   const f = VAL.f;
-  return base.filter(r => (f.sev === 'all' || r.st === f.sev) && (!f.cat || r.issues.some(i => i.cat === f.cat && i.sev !== 'info')) && (!f.rule || r.issues.some(i => i.regla === f.rule)));
+  const showRev = f.sev === 'rev';
+  return base.filter(r => (f.sev === 'all' || r.st === f.sev) && (!f.cat || r.issues.some(i => i.cat === f.cat && i.sev !== 'info' && (showRev || !isRev(r, i)))) && (!f.rule || r.issues.some(i => i.regla === f.rule && (showRev || !isRev(r, i)))));
 }
 function valRender() {
   const base = valBase(); const f = VAL.f;
-  const n = base.length, ne = base.filter(r => r.st === 'err').length, nw = base.filter(r => r.st === 'warn').length, no = n - ne - nw;
+  const n = base.length, ne = base.filter(r => r.st === 'err').length, nw = base.filter(r => r.st === 'warn').length, nr = base.filter(r => r.st === 'rev').length, no = n - ne - nw - nr;
   const pct = x => n ? fmt(x / n * 100, 1) + ' %' : '—';
   $('#valKpis').innerHTML = `
     <div class="res"><div class="k">Muestras analizadas</div><div class="v">${n.toLocaleString('es-CL')}</div><div class="s">${f.user || f.from || f.to || f.id ? 'con los filtros aplicados' : 'todo el archivo'}</div></div>
     <div class="res e"><div class="k">Con errores</div><div class="v">${ne.toLocaleString('es-CL')}</div><div class="s">${pct(ne)} de las muestras</div></div>
     <div class="res w"><div class="k">Solo advertencias</div><div class="v">${nw.toLocaleString('es-CL')}</div><div class="s">${pct(nw)} · revisar</div></div>
+    <div class="res r"><div class="k">Revisadas</div><div class="v">${nr.toLocaleString('es-CL')}</div><div class="s">${pct(nr)} validadas por ti</div></div>
     <div class="res o"><div class="k">Correctas</div><div class="v">${no.toLocaleString('es-CL')}</div><div class="s">${pct(no)} sin hallazgos</div></div>`;
   // categorías
   const cc = {}; CATS.forEach(c => cc[c] = { err: 0, warn: 0 });
   const rc = {};
-  base.forEach(r => { const seen = new Set(); r.issues.forEach(i => { if (i.sev === 'info') return; const k = i.cat + i.sev; if (!seen.has(k)) { cc[i.cat][i.sev]++; seen.add(k); } rc[i.regla] = rc[i.regla] || { n: 0, sev: i.sev, cat: i.cat }; rc[i.regla].n++; }); });
+  base.forEach(r => { const seen = new Set(); r.issues.forEach(i => { if (i.sev === 'info' || isRev(r, i)) return; const k = i.cat + i.sev; if (!seen.has(k)) { cc[i.cat][i.sev]++; seen.add(k); } rc[i.regla] = rc[i.regla] || { n: 0, sev: i.sev, cat: i.cat }; rc[i.regla].n++; }); });
   $('#valCats').innerHTML = CATS.map(c => `<button class="cat ${f.cat === c ? 'on' : ''}" data-cat="${c}"><div class="k">${c}</div><div class="n"><b class="${cc[c].err ? '' : 'z'}">${cc[c].err.toLocaleString('es-CL')}</b>${cc[c].warn ? `<span>+${cc[c].warn.toLocaleString('es-CL')} adv.</span>` : ''}</div></button>`).join('');
   const top = Object.entries(rc).filter(([, v]) => !f.cat || v.cat === f.cat).sort((a, b) => b[1].n - a[1].n).slice(0, 12); const mx = top.length ? top[0][1].n : 1;
   $('#valRules').innerHTML = top.length ? top.map(([k, v]) => `<div class="rule ${f.rule === k ? 'on' : ''}" data-rule="${esc(k)}"><span class="sev ${v.sev}">${v.sev === 'err' ? '!' : '?'}</span><div>${esc(k)}<div class="bar-r"><i style="width:${v.n / mx * 100}%;background:${CAT_COL[v.cat]}"></i></div></div><span class="c">${v.n.toLocaleString('es-CL')}</span></div>`).join('') : '<div class="empty" style="padding:16px">Sin hallazgos 🎉</div>';
@@ -2366,10 +2495,13 @@ function valRender() {
   const rows = valFiltered(base);
   $('#valCount').textContent = `${rows.length.toLocaleString('es-CL')} ${rows.length === 1 ? 'muestra' : 'muestras'}${f.cat ? ' · ' + f.cat : ''}${f.rule ? ' · “' + f.rule + '”' : ''}`;
   $('#valRows').innerHTML = rows.slice(0, VAL.shown).map(r => {
-    const iss = r.issues.filter(i => i.sev !== 'info');
-    return `<tr data-row="${r.row}"><td><span class="mono" style="font-weight:600">${esc(r.id)}</span><div class="sm">${esc(r.creado)}</div></td><td class="sm mono">${r.iso ? dmy(r.iso) : esc(r.fecha)}</td><td class="sm">${esc(r.alt) || '<span style="color:var(--err)">vacía</span>'}</td><td class="sm">${esc(r.mx) || '<span style="color:var(--err)">vacía</span>'}</td>
-      <td><div class="iss">${iss.length ? iss.slice(0, 4).map(i => `<div><span class="sev ${i.sev}">${i.sev === 'err' ? '!' : '?'}</span><span>${esc(i.regla)}<br><small>${esc(i.det)}</small></span></div>`).join('') + (iss.length > 4 ? `<div><small>+${iss.length - 4} más…</small></div>` : '') : '<div><span class="sev ok">✓</span><span style="color:var(--ok)">Sin hallazgos</span></div>'}</div></td></tr>`;
+    const iss = r.issues.filter(i => i.sev !== 'info').sort((a, b) => isRev(r, a) - isRev(r, b));
+    return `<tr data-row="${r.row}" class="${r.st === 'rev' ? 'is-rev' : ''}"><td><span class="mono" style="font-weight:600">${esc(r.id)}</span><div class="sm">${esc(r.creado)}</div></td><td class="sm mono">${r.iso ? dmy(r.iso) : esc(r.fecha)}</td><td class="sm">${esc(r.alt) || '<span style="color:var(--err)">vacía</span>'}</td><td class="sm">${esc(r.mx) || '<span style="color:var(--err)">vacía</span>'}</td>
+      <td><div class="iss">${iss.length ? iss.slice(0, 4).map(i => isRev(r, i) ? `<div class="rv"><span class="sev ok">✓</span><span>${esc(i.regla)}<br><small>Revisado</small></span></div>` : `<div><span class="sev ${i.sev}">${i.sev === 'err' ? '!' : '?'}</span><span>${esc(i.regla)}<br><small>${esc(i.det)}</small></span></div>`).join('') + (iss.length > 4 ? `<div><small>+${iss.length - 4} más…</small></div>` : '') : '<div><span class="sev ok">✓</span><span style="color:var(--ok)">Sin hallazgos</span></div>'}</div></td></tr>`;
   }).join('') || `<tr><td colspan="5"><div class="empty">No hay muestras con estos filtros.</div></td></tr>`;
+  const bulkN = rows.reduce((a, r) => a + pend(r).filter(i => (!f.rule || i.regla === f.rule) && (!f.cat || i.cat === f.cat)).length, 0);
+  const bb = $('#valBulk'); bb.hidden = !(f.rule || f.cat) || !bulkN || f.sev === 'rev'; bb.textContent = `Marcar ${bulkN.toLocaleString('es-CL')} ${bulkN === 1 ? 'hallazgo' : 'hallazgos'} como revisados`;
+  VAL._bulk = () => rows.flatMap(r => pend(r).filter(i => (!f.rule || i.regla === f.rule) && (!f.cat || i.cat === f.cat)).map(i => [r, i]));
   $('#valMore').hidden = rows.length <= VAL.shown; $('#valMore').textContent = `Mostrar más (${(rows.length - VAL.shown).toLocaleString('es-CL')} restantes)`;
 }
 function valDetail(rowIdx) {
@@ -2386,7 +2518,8 @@ function valDetail(rowIdx) {
     <div class="modal-h"><div><div class="eyebrow">Fila ${rowIdx + 1} del archivo · ${esc(r.creado)} · ${r.iso ? dmy(r.iso) : esc(r.fecha)}</div><h3 class="mono">${esc(r.id)}</h3></div><div style="flex:1"></div>
       <button class="icon-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="modal-b">
-      <div class="vd-iss">${r.issues.length ? r.issues.map(i => `<div><span class="sev ${i.sev}">${i.sev === 'err' ? '!' : i.sev === 'warn' ? '?' : 'i'}</span><div><b>${esc(i.regla)}</b> <span style="color:var(--muted);font-size:12px">· ${i.cat}</span><small>${esc(i.det)}</small></div></div>`).join('') : '<div><span class="sev ok">✓</span><b style="color:var(--ok)">Sin hallazgos</b></div>'}</div>
+      <div class="vd-iss">${r.issues.length ? r.issues.map((i, k) => `<div class="${isRev(r, i) ? 'rv' : ''}"><span class="sev ${isRev(r, i) ? 'ok' : i.sev}">${isRev(r, i) ? '✓' : i.sev === 'err' ? '!' : i.sev === 'warn' ? '?' : 'i'}</span><div style="flex:1"><b>${esc(i.regla)}</b> <span style="color:var(--muted);font-size:12px">· ${i.cat}</span><small>${esc(i.det)}</small></div>${i.sev !== 'info' ? `<button class="btn sm ${isRev(r, i) ? 'ghost' : ''}" data-rev="${k}">${isRev(r, i) ? 'Deshacer' : 'Marcar revisado'}</button>` : ''}</div>`).join('') : '<div><span class="sev ok">✓</span><b style="color:var(--ok)">Sin hallazgos</b></div>'}</div>
+      ${pend(r).length > 1 ? `<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm primary" data-revall>Marcar todos como revisados</button></div>` : ''}
       <div class="vd-grid">
         <div>
           <h3 style="font-size:15px;margin:0 0 4px">Alteración</h3><div class="sm" style="color:var(--text-2);font-size:13px">${esc(r.alt) || '<span style="color:var(--err)">vacía</span>'}</div>
@@ -2410,12 +2543,18 @@ function valDetail(rowIdx) {
       </div>
     </div>`;
   openScrim();
+  $('#modal').onclick = e => {
+    const b = e.target.closest('[data-rev]'), all = e.target.closest('[data-revall]');
+    if (!b && !all) return; e.stopPropagation();
+    if (all) setRev(pend(r).map(i => [r, i]), true); else { const i = r.issues[+b.dataset.rev]; setRev([[r, i]], !isRev(r, i)); }
+    valRender(); valDetail(rowIdx);
+  };
 }
 function valCfg() {
   const C = VAL.cfg; const F = [
     ['cuDiff', 'Diferencia Cu (empírica vs CuT)', '% Cu absoluto'], ['asDiff', 'Diferencia As (empírica vs laboratorio)', '% As absoluto'],
     ['qsMin', '303 Transición: QS mínimo', '% QS+QSCP sin dilución'], ['qsMax', '303 máximo · 301/309 mínimo', '% QS+QSCP sin dilución'],
-    ['cut309', '309 vs 301: CuT de corte', '309 ≥ valor · 301 < valor'], ['ksPI', '307 PI: KSIL mínimo', 'o SV mínimo (abajo)'], ['svPI', '307 PI: SV mínimo', '318 PF exige KSIL y SV bajo estos valores'],
+    ['cmh305', '305 Clorítico: CMH mínimo', '% CMH sin dilución'], ['cut309', '309 vs 301: CuT de corte', '309 ≥ valor · 301 < valor'], ['ksPI', '307 PI: KSIL mínimo', 'o SV mínimo (abajo)'], ['svPI', '307 PI: SV mínimo', '318 PF exige KSIL y SV bajo estos valores'],
     ['veta312', '312 Vetas Qz-Moly: % veta mínimo', '%Veta QZ'], ['ts', 'Límite Ts (sulfuros totales)', 'Ts < 1% si ≤ valor'], ['pyPirita', '212 Pirita: Py mínimo', '% de los sulfuros'],
   ];
   const modal = $('#modal'); modal.className = 'modal sm';
@@ -2436,28 +2575,28 @@ async function valExport(all) {
   try {
     const R = VAL.R, M = R.M, H = R.header, f3n = v => v == null ? '' : Math.round(v * 1000) / 1000, today = todayISO();
     // Resumen
-    const n = base.length, ne = base.filter(r => r.st === 'err').length, nw = base.filter(r => r.st === 'warn').length;
-    const rc = {}; base.forEach(r => r.issues.forEach(i => { if (i.sev === 'info') return; const k = i.cat + '|' + i.regla + '|' + i.sev; rc[k] = (rc[k] || 0) + 1; }));
+    const n = base.length, ne = base.filter(r => r.st === 'err').length, nw = base.filter(r => r.st === 'warn').length, nr = base.filter(r => r.st === 'rev').length;
+    const rc = {}; base.forEach(r => r.issues.forEach(i => { if (i.sev === 'info' || isRev(r, i)) return; const k = i.cat + '|' + i.regla + '|' + i.sev; rc[k] = (rc[k] || 0) + 1; }));
     const S1 = [[{ v: 'Maptik · Validación de planilla de mapeo', s: 5 }], [], ['Archivo', VAL.name], ['Fecha de validación', dmy(today)], ['Geólogo', VAL.f.user || 'Todos'], ['Período', `${VAL.f.from ? dmy(VAL.f.from) : 'inicio'} a ${VAL.f.to ? dmy(VAL.f.to) : 'fin'}`], [],
-      [{ v: 'Resultado', s: 1 }, { v: 'Muestras', s: 1 }, { v: '%', s: 1 }], ['Analizadas', n, 100], [{ v: 'Con errores', s: 2 }, ne, n ? Math.round(ne / n * 1000) / 10 : 0], [{ v: 'Solo advertencias', s: 3 }, nw, n ? Math.round(nw / n * 1000) / 10 : 0], [{ v: 'Correctas', s: 4 }, n - ne - nw, n ? Math.round((n - ne - nw) / n * 1000) / 10 : 0], [],
+      [{ v: 'Resultado', s: 1 }, { v: 'Muestras', s: 1 }, { v: '%', s: 1 }], ['Analizadas', n, 100], [{ v: 'Con errores', s: 2 }, ne, n ? Math.round(ne / n * 1000) / 10 : 0], [{ v: 'Solo advertencias', s: 3 }, nw, n ? Math.round(nw / n * 1000) / 10 : 0], [{ v: 'Revisadas', s: 6 }, nr, n ? Math.round(nr / n * 1000) / 10 : 0], [{ v: 'Correctas', s: 4 }, n - ne - nw - nr, n ? Math.round((n - ne - nw - nr) / n * 1000) / 10 : 0], [],
       [{ v: 'Categoría', s: 1 }, { v: 'Regla', s: 1 }, { v: 'Severidad', s: 1 }, { v: 'Casos', s: 1 }],
       ...Object.entries(rc).sort((a, b) => b[1] - a[1]).map(([k, c]) => { const [cat, regla, sev] = k.split('|'); return [cat, regla, { v: SEVN[sev], s: sev === 'err' ? 2 : 3 }, c]; }),
       [], [{ v: 'Umbrales usados', s: 1 }, { v: 'Valor', s: 1 }], ...Object.entries(VAL.cfg).map(([k, v]) => [k, v])];
     // Hallazgos
-    const S2 = [['Fila', 'ID Muestra', 'Fecha creación', 'Creado por', 'Severidad', 'Categoría', 'Regla', 'Detalle', 'Alteración mapeada', 'Alteración sugerida', 'Mineralización mapeada', 'Mineralización sugerida', 'Ley Emp Cu', 'CuT', 'Dif. Cu', 'Ley Emp As', 'As', 'Dif. As'].map(v => ({ v, s: 1 }))];
+    const S2 = [['Fila', 'ID Muestra', 'Fecha creación', 'Creado por', 'Severidad', 'Categoría', 'Regla', 'Detalle', 'Alteración mapeada', 'Alteración sugerida', 'Mineralización mapeada', 'Mineralización sugerida', 'Ley Emp Cu', 'CuT', 'Dif. Cu', 'Ley Emp As', 'As', 'Dif. As', 'Revisado'].map(v => ({ v, s: 1 }))];
     rows.forEach(r => {
       const I = r.info; const altS = I.altSug && I.altSug !== I.altCode ? `${I.altSug} ${VCore.ALT_NAME[I.altSug] || ''}` : ''; const mxS = I.mxSug && I.mxSug !== I.mxCode ? `${I.mxSug} ${VCore.MX_NAME[I.mxSug] || ''}` : '';
       const list = r.issues.filter(i => i.sev !== 'info'); const common = [r.alt, altS, r.mx, mxS, f3n(I.eCu), f3n(I.cut), f3n(I.dCu), f3n(I.eAs), f3n(I.as), f3n(I.dAs)];
       if (!list.length) S2.push([r.row + 1, r.id, r.fecha, r.creado, { v: 'OK', s: 4 }, '', '', '', ...common]);
-      list.forEach(i => S2.push([r.row + 1, r.id, r.fecha, r.creado, { v: SEVN[i.sev], s: i.sev === 'err' ? 2 : 3 }, i.cat, i.regla, i.det, ...common]));
+      list.forEach(i => S2.push([r.row + 1, r.id, r.fecha, r.creado, { v: SEVN[i.sev], s: i.sev === 'err' ? 2 : 3 }, i.cat, i.regla, i.det, ...common, isRev(r, i) ? { v: 'Sí', s: 4 } : 'No']));
     });
     // Datos marcados
     const S3 = [[{ v: 'Estado', s: 1 }, { v: 'Hallazgos', s: 1 }, ...H.map(h => ({ v: h, s: 1 }))]];
     rows.forEach(r => {
       const raw = VAL.rows[r.row]; const mark = {};
-      r.issues.forEach(i => { if (i.sev === 'info') return; i.cols.forEach(k => { const ci = M[k]; if (ci != null && ci >= 0) mark[ci] = (mark[ci] === 2 || i.sev === 'err') ? 2 : 3; }); });
-      const txt = r.issues.filter(i => i.sev !== 'info').map(i => `${i.sev === 'err' ? '[E]' : '[A]'} ${i.regla}: ${i.det}`).join(' | ');
-      S3.push([{ v: r.st === 'err' ? 'ERROR' : r.st === 'warn' ? 'ADVERTENCIA' : 'OK', s: r.st === 'err' ? 2 : r.st === 'warn' ? 3 : 4 }, txt, ...H.map((_, ci) => { const v = raw[ci] ?? ''; const num = /^-?\d+([.,]\d+)?$/.test(String(v).trim()) ? VCore.toNum(v) : null; return { v: num != null ? num : v, s: mark[ci] || 0 }; })]);
+      r.issues.forEach(i => { if (i.sev === 'info' || isRev(r, i)) return; i.cols.forEach(k => { const ci = M[k]; if (ci != null && ci >= 0) mark[ci] = (mark[ci] === 2 || i.sev === 'err') ? 2 : 3; }); });
+      const txt = r.issues.filter(i => i.sev !== 'info').map(i => `${isRev(r, i) ? '[✓]' : i.sev === 'err' ? '[E]' : '[A]'} ${i.regla}: ${i.det}`).join(' | ');
+      S3.push([{ v: r.st === 'err' ? 'ERROR' : r.st === 'warn' ? 'ADVERTENCIA' : r.st === 'rev' ? 'REVISADO' : 'OK', s: r.st === 'err' ? 2 : r.st === 'warn' ? 3 : 4 }, txt, ...H.map((_, ci) => { const v = raw[ci] ?? ''; const num = /^-?\d+([.,]\d+)?$/.test(String(v).trim()) ? VCore.toNum(v) : null; return { v: num != null ? num : v, s: mark[ci] || 0 }; })]);
     });
     const bytes = VCore.buildXLSX([
       { name: 'Resumen', rows: S1, opt: { widths: [26, 46, 14, 10] } },
@@ -2489,6 +2628,232 @@ $('#valMore').addEventListener('click', () => { VAL.shown += 100; valRender(); }
 $('#valRows').addEventListener('click', e => { const tr = e.target.closest('tr[data-row]'); if (tr) valDetail(+tr.dataset.row); });
 $('#valXlsx').addEventListener('click', () => valExport(false));
 $('#valXlsxAll').addEventListener('click', () => valExport(true));
+
+$('#valBulk').addEventListener('click', async () => { const list = VAL._bulk ? VAL._bulk() : []; if (!list.length) return; if (!await confirmBox('¿Marcar como revisados?', `Se marcarán ${list.length.toLocaleString('es-CL')} hallazgos con los filtros actuales. Puedes deshacerlo en cada muestra.`, 'Marcar revisados')) return; setRev(list, true); valRender(); toast(`${list.length.toLocaleString('es-CL')} hallazgos revisados`); });
+</script>
+<script>/* ============================================================
+   Maptik v7 · perfil, compartir, respaldos, fecha automática,
+   modo terreno, animaciones y aviso de actualización
+   ============================================================ */
+const APP_VER = '7';
+const PROFILE = Object.assign({ nombre: 'B. Tiska', correo: '', wa: '', firma: true }, store.get('profile', {}));
+const saveProfile = () => store.set('profile', PROFILE);
+const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Modo terreno ---------- */
+function setField(on) {
+  document.documentElement.dataset.field = on ? '1' : '0'; store.set('ui.field', !!on);
+  $('#fieldBtn').classList.toggle('on', !!on);
+  const m = $('meta[name=theme-color]'); if (m && on) m.content = '#FFFFFF'; else if (m) m.content = document.documentElement.dataset.theme === 'dark' ? '#0E1012' : '#F3F1EE';
+  if (window.Tray) Tray.draw();
+}
+$('#fieldBtn').addEventListener('click', () => { const on = document.documentElement.dataset.field !== '1'; setField(on); toast(on ? 'Modo terreno activado' : 'Modo terreno desactivado'); });
+
+/* ---------- Ajustes / perfil ---------- */
+function openSettings() {
+  const modal = $('#modal'); modal.className = 'modal sm'; modal.onclick = null;
+  modal.innerHTML = `<div class="modal-h"><h3>Ajustes</h3><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal-b stack" style="gap:14px">
+    <div class="field"><label>Tu nombre en los reportes</label><input class="input" id="pfNombre" value="${esc(PROFILE.nombre)}" placeholder="Ej.: B. Tiska"></div>
+    <div class="field"><label>Correo de destino (opcional)</label><input class="input" id="pfCorreo" type="email" inputmode="email" value="${esc(PROFILE.correo)}" placeholder="jefe@empresa.cl; equipo@empresa.cl"></div>
+    <div class="field"><label>WhatsApp de destino (opcional, con código país)</label><input class="input mono" id="pfWa" inputmode="tel" value="${esc(PROFILE.wa)}" placeholder="56912345678 · vacío = elegir contacto"></div>
+    <div class="sw-row"><span>Firma al final del mensaje<small>“Atte., ${esc(PROFILE.nombre || 'tu nombre')}”</small></span><button class="switch ${PROFILE.firma ? 'on' : ''}" id="pfFirma"></button></div>
+    <div class="sw-row"><span>Modo terreno<small>Alto contraste y letra más grande para usar al sol</small></span><button class="switch ${document.documentElement.dataset.field === '1' ? 'on' : ''}" id="pfField"></button></div>
+    <div class="sw-row"><span>Tema oscuro<small>Cambia también con el botón de la barra lateral</small></span><button class="switch ${document.documentElement.dataset.theme === 'dark' ? 'on' : ''}" id="pfDark"></button></div>
+    <div class="set-ver"><span class="mono">Maptik v${APP_VER}</span><button class="btn sm ghost" id="pfNews">Ver novedades</button><button class="btn sm ghost" id="pfUpd">Buscar actualización</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" id="pfSave">Guardar</button></div>
+  </div>`;
+  openScrim();
+  $('#pfFirma').onclick = e => e.currentTarget.classList.toggle('on');
+  $('#pfField').onclick = e => { e.currentTarget.classList.toggle('on'); setField(e.currentTarget.classList.contains('on')); };
+  $('#pfDark').onclick = e => { e.currentTarget.classList.toggle('on'); setTheme(e.currentTarget.classList.contains('on') ? 'dark' : 'light'); };
+  $('#pfNews').onclick = () => showNews(true);
+  $('#pfUpd').onclick = () => checkUpdate(true);
+  $('#pfSave').onclick = () => { PROFILE.nombre = $('#pfNombre').value.trim(); PROFILE.correo = $('#pfCorreo').value.trim(); PROFILE.wa = $('#pfWa').value.replace(/\D/g, ''); PROFILE.firma = $('#pfFirma').classList.contains('on'); saveProfile(); closeScrim(); toast('Ajustes guardados'); };
+}
+$('#setBtn').addEventListener('click', openSettings);
+
+/* ---------- Compartir ---------- */
+function shareText(forWa) {
+  const f = REG_FMT === 'xls' ? 'det' : REG_FMT;
+  const rep = buildReport(REG_DATE, f);
+  const nom = PROFILE.nombre || 'el equipo de mapeo';
+  const body = (forWa && f === 'det') ? '```\n' + rep + '\n```' : rep;
+  return `Saludos,\n\nAdjunto el avance realizado por ${nom}${REG_DATE === todayISO() ? ' durante el día de hoy' : ` el ${dmy(REG_DATE)}`}.\n\n${body}${PROFILE.firma ? `\n\nAtte.,\n${nom}` : ''}`;
+}
+const shareSubject = () => `Avance de mapeo · ${dmy(REG_DATE)}${PROFILE.nombre ? ' · ' + PROFILE.nombre : ''}`;
+function hasReport() { const t = buildReport(REG_DATE, 'simple'); return !/^Sin registros|^Activa al menos/.test(t); }
+$('#shWa').addEventListener('click', () => {
+  if (!hasReport()) return toast('No hay registros para compartir en este día');
+  const url = `https://wa.me/${PROFILE.wa || ''}?text=${encodeURIComponent(shareText(true))}`;
+  window.open(url, '_blank', 'noopener');
+});
+$('#shMail').addEventListener('click', () => {
+  if (!hasReport()) return toast('No hay registros para compartir en este día');
+  const to = (PROFILE.correo || '').replace(/\s/g, '');
+  location.href = `mailto:${encodeURIComponent(to).replace(/%40/g, '@').replace(/%3B/g, ';').replace(/%2C/g, ',')}?subject=${encodeURIComponent(shareSubject())}&body=${encodeURIComponent(shareText(false))}`;
+});
+$('#shMore').addEventListener('click', async () => {
+  if (!hasReport()) return toast('No hay registros para compartir en este día');
+  if (navigator.share) { try { await navigator.share({ title: shareSubject(), text: shareText(false) }); } catch (e) { } }
+  else { try { await navigator.clipboard.writeText(shareText(false)); toast('Mensaje copiado: pégalo donde quieras'); } catch (e) { toast('Tu navegador no permite compartir'); } }
+});
+
+/* ---------- Respaldos ---------- */
+const SNAP_DAYS = 14;
+function lsDump() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }
+async function idbAll(store_) { const db = await DB.open(); return new Promise((res, rej) => { const r = db.transaction(store_).objectStore(store_).getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbPut(store_, v) { const db = await DB.open(); return new Promise((res, rej) => { const t = db.transaction(store_, 'readwrite'); t.objectStore(store_).put(v); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+async function idbDel(store_, k) { const db = await DB.open(); return new Promise((res, rej) => { const t = db.transaction(store_, 'readwrite'); t.objectStore(store_).delete(k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+async function snapshot() {
+  try {
+    const d = todayISO(); await idbPut('snaps', { d, t: Date.now(), ls: lsDump() });
+    const all = (await idbAll('snaps')).sort((a, b) => b.d.localeCompare(a.d));
+    for (const s of all.slice(SNAP_DAYS)) await idbDel('snaps', s.d);
+    store.set('bk.auto', Date.now()); renderBk();
+  } catch (e) { }
+}
+let snapT; function snapSoon() { clearTimeout(snapT); snapT = setTimeout(snapshot, 4000); }
+// cualquier cambio guardado programa una copia automática
+const _setItem = Storage.prototype.setItem;
+Storage.prototype.setItem = function (k, v) { _setItem.call(this, k, v); if (this === localStorage && !/^bk\.|^ui\.view$|^ui\.seenVer$/.test(k)) snapSoon(); };
+const blobToDataURL = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
+const dataURLToBlob = u => fetch(u).then(r => r.blob());
+$('#expJson').addEventListener('click', async () => {
+  busy && busy(true, 'Preparando respaldo completo…');
+  try {
+    cleanEmpty(); saveReg();
+    let fotos = []; try { fotos = await idbAll('fotos'); } catch (e) { }
+    const ph = []; for (const f of fotos) ph.push({ id: f.id, mineral: f.mineral, t: f.t, data: await blobToDataURL(f.blob) });
+    download(`maptik-respaldo-completo-${todayISO()}.json`, JSON.stringify({ app: 'maptik', v: 3, fecha: new Date().toISOString(), ls: lsDump(), fotos: ph }), 'application/json');
+    store.set('bk.ext', Date.now()); renderBk(); toast(`Respaldo descargado${ph.length ? ` · ${ph.length} fotos incluidas` : ''}`);
+  } catch (e) { toast('No se pudo generar el respaldo'); }
+  busy && busy(false);
+});
+$('#impJson').addEventListener('click', () => $('#impFile').click());
+$('#impFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let j; try { j = JSON.parse(await f.text()); } catch (err) { return toast('Archivo de respaldo no válido'); }
+  if (j.ls) {
+    const nd = Object.keys(JSON.parse(j.ls['reg.data'] || '{}')).length;
+    if (!await confirmBox('¿Restaurar respaldo completo?', `Se reemplazará todo lo de este dispositivo por el respaldo del ${j.fecha ? dmy(j.fecha.slice(0, 10)) : '—'} (${nd} días de registro${j.fotos && j.fotos.length ? `, ${j.fotos.length} fotos` : ''}).`, 'Restaurar')) return;
+    Object.entries(j.ls).forEach(([k, v]) => _setItem.call(localStorage, k, v));
+    if (j.fotos) for (const p of j.fotos) { try { await DB.add({ id: p.id, mineral: p.mineral, t: p.t, blob: await dataURLToBlob(p.data) }); } catch (err) { } }
+    toast('Respaldo restaurado'); setTimeout(() => location.reload(), 700); return;
+  }
+  const data = j.data || j; let n = 0; // respaldos antiguos (solo registro)
+  if (!await confirmBox('¿Restaurar respaldo?', `Se combinarán ${Object.keys(data).length} días con tu historial. Si un día ya existe, se reemplaza por el del respaldo.`, 'Restaurar')) return;
+  for (const d in data) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Array.isArray(data[d].ranges)) { REG[d] = data[d]; n++; }
+  saveReg(); renderRanges(); renderSonds(); toast(`${n} días restaurados`);
+});
+const ago = t => { if (!t) return 'nunca'; const m = Math.round((Date.now() - t) / 6e4); if (m < 2) return 'recién'; if (m < 60) return `hace ${m} min`; const h = Math.round(m / 60); if (h < 24) return `hace ${h} h`; const d = Math.round(h / 24); return `hace ${d} ${d === 1 ? 'día' : 'días'}`; };
+function renderBk() {
+  const a = store.get('bk.auto', 0), x = store.get('bk.ext', 0); const old = !x || Date.now() - x > 7 * 864e5;
+  $('#bkState').innerHTML = `<span class="dot" style="${old ? 'background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent)' : ''}"></span>${old ? 'Respaldo externo pendiente' : 'Al día'}`;
+  $('#bkAuto').innerHTML = `<div class="bk-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></svg><div><b>Copia automática diaria</b> · ${ago(a)}<small>Se guarda sola en la tablet cada vez que cambias algo (últimos ${SNAP_DAYS} días).</small></div></div>
+    <div class="bk-line ${old ? 'warn' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><div><b>Respaldo completo fuera de la tablet</b> · ${ago(x)}<small>Incluye registros, fotos, práctica, colores y ajustes. Guárdalo en Drive o envíalo por correo.</small></div></div>`;
+}
+$('#bkSnaps').addEventListener('click', async () => {
+  let list = []; try { list = (await idbAll('snaps')).sort((a, b) => b.d.localeCompare(a.d)); } catch (e) { }
+  const modal = $('#modal'); modal.className = 'modal sm'; modal.onclick = null;
+  const days = s => { try { return Object.keys(JSON.parse(s.ls['reg.data'] || '{}')).length; } catch (e) { return 0; } };
+  modal.innerHTML = `<div class="modal-h"><h3>Copias automáticas</h3><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-b"><p style="margin:0 0 12px;color:var(--muted);font-size:13px">Una copia por día de los últimos ${SNAP_DAYS} días. Restaurar reemplaza los registros y ajustes actuales por los de esa fecha (las fotos no se tocan).</p>
+    ${list.length ? list.map(s => `<div class="hist-item" style="cursor:default"><div class="cal"><b>${s.d.slice(8)}</b><small>${MES_C[+s.d.slice(5, 7) - 1]}</small></div><div><div style="font-weight:500">${dmy(s.d)}</div><div class="meta">${new Date(s.t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })} · ${days(s)} días de registro</div></div><button class="btn sm" data-snap="${s.d}">Restaurar</button></div>`).join('') : '<div class="empty">Aún no hay copias. Se crean solas al usar la app.</div>'}</div>`;
+  openScrim();
+  modal.onclick = async e => {
+    const b = e.target.closest('[data-snap]'); if (!b) return; const s = list.find(x => x.d === b.dataset.snap);
+    if (!await confirmBox('¿Restaurar esta copia?', `Volverás al estado del ${dmy(s.d)} a las ${new Date(s.t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}.`, 'Restaurar')) return;
+    Object.keys(lsDump()).forEach(k => { if (!(k in s.ls) && !/^bk\./.test(k)) localStorage.removeItem(k); });
+    Object.entries(s.ls).forEach(([k, v]) => _setItem.call(localStorage, k, v));
+    toast('Copia restaurada'); setTimeout(() => location.reload(), 600);
+  };
+});
+
+/* ---------- Fecha automática del registro ---------- */
+let LAST_TODAY = todayISO();
+function autoDate() {
+  const t = todayISO();
+  if (t !== LAST_TODAY) { if (REG_DATE === LAST_TODAY) setRegDate(t); LAST_TODAY = t; }
+  clock();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { autoDate(); checkUpdate(false); } });
+addEventListener('focus', autoDate);
+setInterval(autoDate, 30000);
+
+/* ---------- Animaciones ---------- */
+function stagger(view) {
+  if (RM()) return;
+  const cards = $$(':scope > .card, :scope > div > .card, :scope > div > .stack > .card, :scope > div > div > .card, :scope .zones > .card, :scope .min-grid > .card, :scope .val-kpis > .res', view).slice(0, 24);
+  cards.forEach((c, i) => { c.classList.remove('rise'); void c.offsetWidth; c.style.setProperty('--i', i); c.classList.add('rise'); });
+}
+function countUp(root) {
+  if (RM()) return;
+  $$('.v', root).forEach(el => {
+    const txt = el.textContent.trim(); const m = txt.match(/^([\d.]+)(,\d+)?/); if (!m) return;
+    const target = parseFloat(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2].slice(1) : '')); if (!isFinite(target) || target === 0) return;
+    const dec = m[2] ? m[2].length - 1 : 0; const rest = txt.slice(m[0].length); const html0 = el.innerHTML; const restHTML = html0.slice(html0.indexOf(m[0]) + m[0].length);
+    const t0 = performance.now(), D = 650;
+    const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.innerHTML = (target * e).toLocaleString('es-CL', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + restHTML; if (k < 1) requestAnimationFrame(step); else el.innerHTML = html0; };
+    requestAnimationFrame(step); void rest;
+  });
+}
+const _go = go;
+go = function (v) { _go(v); const view = $('#view-' + v); if (view) { stagger(view); setTimeout(() => countUp(view), 60); } };
+const _valRender = valRender;
+valRender = function () { const first = !$('#valKpis').dataset.done; _valRender(); if (first) { $('#valKpis').dataset.done = 1; countUp($('#valKpis')); } };
+
+/* ---------- Novedades y aviso de actualización ---------- */
+const NEWS = [
+  'Sincronización preparada: próximamente cuenta con usuario y contraseña.',
+  'Validar: geólogo y fecha según “Modificado por” y “Fecha modificación”.',
+  'Validar: regla 305 Clorítico (CMH ≥ 50 % sin dilución) y aviso de casillas obsoletas (Arcilla/Sericita Selec y Tennantita).',
+  'Validar: marca hallazgos como revisados (uno a uno, por muestra o todos los de una regla).',
+  'Compartir el reporte por WhatsApp y correo con saludo formal y tu nombre.',
+  'Respaldo automático diario y respaldo completo con fotos.',
+  'Minerales: hematita, goethita, jarosita, molibdenita y blenda.',
+  'Modo terreno (alto contraste), mejor uso en vertical y escritorio, animaciones.',
+  'La fecha del registro cambia sola al día siguiente.',
+];
+function showNews(force) {
+  if (!force && store.get('ui.seenVer', '') === APP_VER) return;
+  _setItem.call(localStorage, 'ui.seenVer', JSON.stringify(APP_VER));
+  const modal = $('#modal'); modal.className = 'modal sm'; modal.onclick = null;
+  modal.innerHTML = `<div class="modal-h"><div><div class="eyebrow">Novedades</div><h3>Maptik v${APP_VER}</h3></div><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-b"><ul class="news">${NEWS.map((n, i) => `<li style="--i:${i}">${esc(n)}</li>`).join('')}</ul><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" data-close>Entendido</button></div></div>`;
+  openScrim();
+}
+let SWREG = null, updShown = false;
+async function showUpdate(worker) {
+  if (updShown) return; updShown = true;
+  let info = null; try { info = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { }
+  const u = $('#upd');
+  u.innerHTML = `<div class="upd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+    <div class="upd-t"><b>Nueva versión ${info ? 'v' + esc(info.v) : ''} disponible</b>${info && info.notas ? `<small>${esc(info.notas.slice(0, 3).join(' · '))}</small>` : '<small>Toca actualizar para aplicarla. Tus datos se mantienen.</small>'}</div>
+    <button class="btn sm ghost" id="updLater">Más tarde</button><button class="btn sm primary" id="updNow">Actualizar</button>`;
+  u.hidden = false; requestAnimationFrame(() => u.classList.add('show'));
+  $('#updLater').onclick = () => { u.classList.remove('show'); setTimeout(() => u.hidden = true, 300); };
+  $('#updNow').onclick = () => { $('#updNow').disabled = true; $('#updNow').textContent = 'Actualizando…'; worker.postMessage('SKIP_WAITING'); setTimeout(() => location.reload(), 2500); };
+}
+function watchSW(reg) {
+  SWREG = reg;
+  if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+  reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(w); }); });
+}
+async function checkUpdate(manual) {
+  if (!SWREG) { if (manual) toast('Las actualizaciones se revisan en la app instalada'); return; }
+  try { await SWREG.update(); if (manual) setTimeout(() => { if (!updShown) toast('Ya tienes la última versión'); }, 1500); } catch (e) { if (manual) toast('Sin conexión para buscar actualizaciones'); }
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(watchSW).catch(() => { });
+
+/* ---------- Inicio ---------- */
+setField(store.get('ui.field', false));
+$$('.ver').forEach(e => e.textContent = 'v' + APP_VER);
+renderBk();
+setTimeout(snapshot, 2500);
+(function splash() { const s = $('#splash'); if (!s) return; setTimeout(() => { s.classList.add('out'); setTimeout(() => s.remove(), 500); }, RM() ? 0 : 650); })();
+setTimeout(() => { stagger($('.view.active')); showNews(false); }, RM() ? 0 : 700);
+setTimeout(() => { const x = store.get('bk.ext', 0); if ((!x || Date.now() - x > 7 * 864e5) && Object.keys(REG).length && !store.get('bk.nag.' + todayISO(), false)) { _setItem.call(localStorage, 'bk.nag.' + todayISO(), 'true'); toast('Recuerda descargar un respaldo completo (Registro → Respaldo)'); } }, 4000);
 </script>
 </body>
 </html>

@@ -29,6 +29,7 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
 ### 💎 Minerales de cobre
 - **Sulfuros:** calcopirita, pirita, bornita, calcosina, digenita, covelina y enargita.
 - **Óxidos:** malaquita, atacamita, brocantita y crisocola.
+- **Cuatro grupos:** sulfuros de Cu, óxidos de Cu, limonitas (hematita, goethita y jarosita) y molibdenita/blenda, con la escala de intensidad 0–3 usada en la planilla.
 - **Ficha de cada mineral:** fórmula, color, raya, brillo, dureza, densidad, sistema cristalino y % de Cu, con un tip de reconocimiento en cutting.
 - **Color principal y colores posibles de observar,** basados en las descripciones de mindat.org. Puedes elegir tú qué color se muestra como principal.
 - **Fotos:** enlace a la galería de mindat (requiere internet) y fotos propias tomadas con la cámara de la tablet, que quedan guardadas offline.
@@ -40,10 +41,11 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
   - Detalle (con leyes o sin leyes)
   - Orientado (con rayo o sin rayo)
 - **Validaciones:** avisa si un rango o tramo se solapa con otro, o si "Hasta" es menor que "Desde".
+- **Compartir por WhatsApp o correo** con saludo formal y tu nombre.
 - **Reporte del día** en tres formatos: **Simple**, **Detallado** y **Excel** (se separa en columnas al pegarlo). Puedes incluir o excluir el cutting o los sondajes, agregar observaciones y copiar todo con un toque.
 - **Historial** por día y mes, con un buscador que te dice en qué día mapeaste una muestra (PEX/HT) o un sondaje.
 - **Productividad:** muestras de cutting y metros de sondaje por día, semana o mes, con gráficos y promedios.
-- **Respaldo:** exporta a CSV y guarda o restaura un respaldo completo en .json.
+- **Respaldo:** copia automática diaria en la tablet (últimos 14 días), respaldo completo con fotos en .json y exportación a CSV.
 
 ### ✅ Validar planilla
 - Carga el Excel o CSV exportado del sistema de mapeo de cutting. Funciona offline, en tablet y en PC.
@@ -53,16 +55,20 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
   - **307:** QS < 20 % y además KSIL ≥ 30 % o SV ≥ 10 %.
   - **318:** QS < 20 %, con KSIL < 30 % y SV < 10 %.
   - **312:** vetas de cuarzo ≥ 40 %.
+  - **305:** CMH ≥ 50 % sin dilución.
 - **Revisa la mineralización:** el código debe coincidir con los dos sulfuros de mayor porcentaje y con el límite de Ts de 1 %. Los empates se marcan como advertencia.
 - **Casillas obligatorias:** Alteración, Mineralización, Molibdenita y Blenda no pueden estar vacías.
 - **Sumas:** la alteración y los sulfuros deben sumar 100. También revisa la composición de la dilución.
 - **Leyes:** compara la ley empírica con la de laboratorio y marca las diferencias mayores a 0,2 % en Cu o en As. También comprueba que la ley empírica coincida con la fórmula.
-- **Filtros** por geólogo, fechas y muestra. Cada muestra tiene una ficha de detalle con el valor sugerido.
+- **Casillas obsoletas:** avisa si Arcilla Selec, Sericita Selec o Tennantita tienen valor.
+- **Revisión de hallazgos:** márcalos como revisados uno a uno, por muestra o todos los de una regla.
+- **Filtros** por geólogo (Modificado por), fechas (Fecha modificación) y muestra. Cada muestra tiene una ficha de detalle con el valor sugerido.
 - **Excel de salida** con tres hojas: Resumen, Hallazgos y Datos marcados (celdas en rojo o amarillo).
 - **Umbrales editables** desde "Reglas y umbrales".
 
 ### 🎨 Interfaz
-- **Tema claro y oscuro,** con acento color cobre.
+- **Tema claro y oscuro,** con acento color cobre, y **modo terreno** de alto contraste para usar al sol.
+- **Aviso de nueva versión** con sus novedades; se actualiza con un toque.
 - **Diseño táctil para tablet,** con botones grandes y textos legibles en terreno.
 
 ---
@@ -90,6 +96,7 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La aplicación completa (interfaz, datos y lógica en un solo archivo) |
+| `version.json` | Número de versión y novedades (para el aviso de actualización) |
 | `sw.js` | *Service worker*: guarda la app en la tablet para que funcione offline |
 | `manifest.webmanifest` | Nombre, ícono y colores de la app instalada |
 | `icon-*.png` | Íconos de la app |
