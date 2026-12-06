@@ -59,6 +59,8 @@ Funciona **100 % sin internet** una vez instalada. Está optimizada para tablet 
 - **Revisa la mineralización:** el código debe coincidir con los dos sulfuros de mayor porcentaje y con el límite de Ts de 1 %. Los empates se marcan como advertencia.
 - **Casillas obligatorias:** Alteración, Mineralización, Molibdenita y Blenda no pueden estar vacías.
 - **Sumas:** la alteración y los sulfuros deben sumar 100. También revisa la composición de la dilución.
+- **Mo y Zn de laboratorio:** avisa si Mo > 0,2 % con molibdenita ausente o vacía, o si Zn > 0,25 % con blenda ausente o vacía.
+- **Lee las dos planillas:** el CSV antiguo y el Excel exportado nuevo (columnas en otro orden o con prefijos como 1006_).
 - **Leyes:** compara la ley empírica con la de laboratorio y marca las diferencias mayores a 0,2 % en Cu o en As. También comprueba que la ley empírica coincida con la fórmula.
 - **Casillas obsoletas:** avisa si Arcilla Selec, Sericita Selec o Tennantita tienen valor.
 - **Revisión de hallazgos:** márcalos como revisados uno a uno, por muestra o todos los de una regla.

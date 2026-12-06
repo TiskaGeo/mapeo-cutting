@@ -617,7 +617,7 @@ html[data-field="1"] .tag,html[data-field="1"] .hint,html[data-field="1"] small{
     <div class="spacer"></div>
     <button class="install-btn" id="installBtn">Instalar app</button>
     <button class="icon-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"></button>
-    <div class="ver">v8</div>
+    <div class="ver">v9</div>
   </nav>
 
   <main>
@@ -2150,7 +2150,7 @@ const VCore = (() => {
     s = s.replace(/\s/g, ''); if (s.includes(',') && !s.includes('.')) s = s.replace(',', '.'); else s = s.replace(/,/g, '');
     const n = Number(s); return isFinite(n) ? n : null;
   };
-  const DEF = { cmh305: 50, cuDiff: 0.2, asDiff: 0.2, qsMin: 20, qsMax: 80, cut309: 0.8, ksPI: 30, svPI: 10, veta312: 40, ts: 1.0, pyPirita: 80 };
+  const DEF = { moMin: 0.2, znMin: 0.25, cmh305: 50, cuDiff: 0.2, asDiff: 0.2, qsMin: 20, qsMax: 80, cut309: 0.8, ksPI: 30, svPI: 10, veta312: 40, ts: 1.0, pyPirita: 80 };
 
   /* ---------- lectura de archivos ---------- */
   function parseCSV(text) {
@@ -2209,24 +2209,36 @@ const VCore = (() => {
     sv: ['sv'], ksil: ['ksil'], qs: ['qs'], qscp: ['qscp'], pf: ['pf'], cmh: ['cmh'], dil: ['dilusion', 'dilucion'], arc: ['arcillaselec'], ser: ['sericitaselec'], sumaAlt: ['sumaalte'],
     veta: ['vetaqz'], ts: ['sulfuros'], bo: ['bo'], cpy: ['cpy'], dig: ['dig'], cc: ['cc'], cov: ['cov'], enar: ['enar'], py: ['py'], tenn: ['tenn'], suma100: ['suma100'],
     empCu: ['leyempcu'], empAs: ['leyempas'], moly: ['molibdenita'], blenda: ['blenda'],
-    dCmh: ['cmh'], dFor: ['fortuna'], dEle: ['elena'], dShot: ['shotcrete'], cut: ['cut'], as: ['as'],
+    dCmh: ['cmh'], dFor: ['fortuna'], dEle: ['elena'], dShot: ['shotcrete'], cut: ['cut'], as: ['as'], mo: ['mo'], zn: ['zn'],
   };
   const REQ = ['alteracion', 'mineralizacion', 'sv', 'ksil', 'qs', 'qscp', 'pf', 'dil', 'veta', 'ts', 'bo', 'cpy', 'dig', 'cc', 'cov', 'enar', 'py', 'empCu', 'empAs', 'moly', 'blenda', 'cut', 'as'];
   const LABEL = { alteracion: 'Alteracion', mineralizacion: 'Mineralizacion', sv: 'SV', ksil: 'KSIL', qs: 'QS', qscp: 'QSCP', pf: 'PF', dil: 'Dilusion', veta: '%Veta QZ', ts: '% Sulfuros', bo: 'Bo', cpy: 'Cpy', dig: 'Dig', cc: 'Cc', cov: 'Cov', enar: 'Enar', py: 'Py', tenn: 'Tenn', empCu: 'Ley_Emp_Cu (%)', empAs: 'Ley_Emp_As (%)', moly: 'Molibdenita', blenda: 'Blenda', cut: 'CuT', as: 'As' };
-  function mapColumns(header) {
-    const H = header.map(h => nrm(h)); const M = {}; const used = new Set();
-    const find = (keys, from = 0, exact = true) => { for (let i = from; i < H.length; i++) if (!used.has(i) && keys.includes(H[i])) return i; return -1; };
-    // orden importa: CMH/Dilusion de alteración son los primeros; los de dilución vienen después
-    const order = ['fecha0', 'creado0', 'fecha', 'creado', 'sv', 'ksil', 'qs', 'qscp', 'pf', 'cmh', 'dil', 'arc', 'ser', 'sumaAlt', 'zona', 'alteracion', 'mineralizacion', 'veta', 'ts', 'bo', 'cpy', 'dig', 'cc', 'cov', 'enar', 'py', 'tenn', 'empCu', 'empAs', 'suma100', 'moly', 'blenda'];
-    order.forEach(k => { const i = find(COLS[k]); if (i >= 0) { M[k] = i; used.add(i); } });
-    // ID numérico (primer ID_Muestra) e ID con prefijo ("ID Muestra")
+  // Mapeo robusto: ignora prefijos numéricos ("1006_Dilusion"), prefiere columnas con números
+  // para los campos numéricos y resuelve duplicados (CMH de alteración vs CMH de dilución) por posición.
+  const NUMF = new Set(['sv', 'ksil', 'qs', 'qscp', 'pf', 'cmh', 'dil', 'arc', 'ser', 'sumaAlt', 'veta', 'ts', 'bo', 'cpy', 'dig', 'cc', 'cov', 'enar', 'py', 'tenn', 'suma100', 'empCu', 'empAs', 'dCmh', 'dFor', 'dEle', 'dShot', 'cut', 'as', 'mo', 'zn']);
+  function mapColumns(header, rows) {
+    const H = header.map(h => nrm(String(h ?? '').trim().replace(/^\d+_/, '')));
+    const sample = (rows || []).slice(1, 300);
+    const numShare = i => { let n = 0, t = 0; for (const r of sample) { const v = String(r[i] ?? '').trim(); if (v === '') continue; t++; if (toNum(v) != null) n++; } return t ? n / t : 0; };
+    const cands = k => H.map((h, i) => COLS[k].includes(h) ? i : -1).filter(i => i >= 0);
+    const M = {}; const used = new Set();
+    const pick = (k, prefer) => {
+      let c = cands(k).filter(i => !used.has(i)); if (!c.length) return -1;
+      if (NUMF.has(k) && sample.length) { const best = Math.max(...c.map(numShare)); if (best > 0) c = c.filter(i => numShare(i) >= best - 0.05); }
+      if (prefer != null && prefer >= 0) c.sort((x, y) => Math.abs(x - prefer) - Math.abs(y - prefer));
+      return c[0];
+    };
+    const set = (k, prefer) => { const i = pick(k, prefer); if (i >= 0) { M[k] = i; used.add(i); } };
+    ['fecha0', 'creado0', 'fecha', 'creado', 'qs', 'sv', 'ksil', 'qscp', 'pf'].forEach(k => set(k));
+    set('cmh', M.qs); set('dil', M.qs); set('arc', M.qs); set('ser', M.qs); set('sumaAlt', M.qs);
+    ['zona', 'alteracion', 'mineralizacion', 'veta', 'ts', 'bo', 'cpy', 'dig', 'cc', 'cov', 'enar', 'py', 'tenn', 'empCu', 'empAs', 'suma100', 'moly', 'blenda'].forEach(k => set(k));
+    ['dFor', 'dEle', 'dShot'].forEach(k => set(k)); set('dCmh', M.dFor);
+    ['cut', 'as', 'mo', 'zn'].forEach(k => set(k));
+    // ID numérico e ID con prefijo PEX/HT
     const ids = H.map((h, i) => h === 'idmuestra' ? i : -1).filter(i => i >= 0);
-    const idRaw = header.map((h, i) => /^id[ _]?muestra$/i.test(String(h).trim()) ? i : -1).filter(i => i >= 0);
-    M.idnum = ids.length ? ids[0] : -1; M.idtxt = idRaw.find(i => /\s/.test(header[i].trim())) ?? -1;
-    // composición de la dilución: el CMH que viene después de Blenda
-    const after = M.blenda >= 0 ? M.blenda : 0;
-    ['dCmh', 'dFor', 'dEle', 'dShot'].forEach(k => { const i = find(COLS[k], after); if (i >= 0) { M[k] = i; used.add(i); } });
-    ['cut', 'as'].forEach(k => { const i = find(COLS[k], after); if (i >= 0) { M[k] = i; used.add(i); } });
+    M.idnum = ids.length ? ids[0] : -1;
+    const looksId = i => sample.slice(0, 50).some(r => /^(PEX|HT)\d+$/i.test(String(r[i] ?? '').trim()));
+    M.idtxt = ids.find(looksId) ?? ids.find(i => /\s/.test(String(header[i]).trim())) ?? -1;
     if (M.fecha == null || M.fecha < 0) M.fecha = M.fecha0 ?? -1; if (M.creado == null || M.creado < 0) M.creado = M.creado0 ?? -1;
     const missing = REQ.filter(k => M[k] == null || M[k] < 0).map(k => LABEL[k] || k);
     return { M, missing };
@@ -2359,13 +2371,18 @@ const VCore = (() => {
     if (cut == null) add('info', 'Leyes', 'Sin CuT de laboratorio', 'No se puede comparar la ley de Cu', ['cut']);
     else if (eCu != null && Math.abs(eCu - cut) > cfg.cuDiff) add('err', 'Leyes', `Cu empírico vs laboratorio > ${fc(cfg.cuDiff)}`, `Empírica ${f3(eCu)} · CuT ${f3(cut)} · diferencia ${(eCu - cut > 0 ? '+' : '') + f3(eCu - cut)}`, ['empCu', 'cut']);
     if (as != null && eAs != null && Math.abs(eAs - as) > cfg.asDiff) add('err', 'Leyes', `As empírico vs laboratorio > ${fc(cfg.asDiff)}`, `Empírica ${f3(eAs)} · As ${f3(as)} · diferencia ${(eAs - as > 0 ? '+' : '') + f3(eAs - as)}`, ['empAs', 'as']);
+    const mo = n('mo'), zn = n('zn');
+    const ausente = k => { const t = String(g(k)).trim(); return !t || /^0\b/.test(t) || /ausente|auscente/i.test(t); };
+    if (mo != null && mo > cfg.moMin && ausente('moly')) add('warn', 'Leyes', `Mo > ${fc(cfg.moMin)} sin molibdenita`, `Mo laboratorio = ${f3(mo)}% pero Molibdenita = “${String(g('moly')).trim() || 'vacía'}” · revisar intensidad`, ['mo', 'moly']);
+    if (zn != null && zn > cfg.znMin && ausente('blenda')) add('warn', 'Leyes', `Zn > ${fc(cfg.znMin)} sin blenda`, `Zn laboratorio = ${f3(zn)}% pero Blenda = “${String(g('blenda')).trim() || 'vacía'}” · revisar intensidad`, ['zn', 'blenda']);
+    info.mo = mo; info.zn = zn;
     info.dCu = (eCu != null && cut != null) ? eCu - cut : null; info.dAs = (eAs != null && as != null) ? eAs - as : null;
     return { issues: out, info };
   }
 
   function validate(rows, cfgIn) {
     const cfg = Object.assign({}, DEF, cfgIn || {});
-    const header = rows[0]; const { M, missing } = mapColumns(header);
+    const header = rows[0]; const { M, missing } = mapColumns(header, rows);
     if (missing.length) return { error: `Faltan columnas: ${missing.join(', ')}`, header };
     const res = []; let ignored = 0;
     for (let i = 1; i < rows.length; i++) {
@@ -2559,6 +2576,8 @@ function valDetail(rowIdx) {
           <h3 style="font-size:15px;margin:16px 0 4px">Leyes</h3>
           <table class="gtable"><tr><th></th><th>Empírica</th><th>Laboratorio</th><th>Diferencia</th></tr>
             <tr><td>Cu %</td><td>${f3(I.eCu)}</td><td>${f3(I.cut)}</td><td style="${I.dCu != null && Math.abs(I.dCu) > VAL.cfg.cuDiff ? 'color:var(--err);font-weight:600' : ''}">${I.dCu == null ? '—' : (I.dCu > 0 ? '+' : '') + f3(I.dCu)}</td></tr>
+            <tr><td>Mo %</td><td>${esc(String(g('moly') || '—'))}</td><td>${f3(I.mo)}</td><td></td></tr>
+            <tr><td>Zn %</td><td>${esc(String(g('blenda') || '—'))}</td><td>${f3(I.zn)}</td><td></td></tr>
             <tr><td>As %</td><td>${f3(I.eAs)}</td><td>${f3(I.as)}</td><td style="${I.dAs != null && Math.abs(I.dAs) > VAL.cfg.asDiff ? 'color:var(--err);font-weight:600' : ''}">${I.dAs == null ? '—' : (I.dAs > 0 ? '+' : '') + f3(I.dAs)}</td></tr></table>
           <div style="font-size:11.5px;color:var(--muted);margin-top:6px">Fórmula: Cu = Ts/100 × (1,2·Bo + 0,55·Cpy + 1,7·Dig + 1,7·Cc + 1,2·Cov + 0,82·Enar + 0,8·Tenn) · As = Ts/100 × 0,32·Enar</div>
         </div>
@@ -2577,7 +2596,7 @@ function valCfg() {
     ['cuDiff', 'Diferencia Cu (empírica vs CuT)', '% Cu absoluto'], ['asDiff', 'Diferencia As (empírica vs laboratorio)', '% As absoluto'],
     ['qsMin', '303 Transición: QS mínimo', '% QS+QSCP sin dilución'], ['qsMax', '303 máximo · 301/309 mínimo', '% QS+QSCP sin dilución'],
     ['cmh305', '305 Clorítico: CMH mínimo', '% CMH sin dilución'], ['cut309', '309 vs 301: CuT de corte', '309 ≥ valor · 301 < valor'], ['ksPI', '307 PI: KSIL mínimo', 'o SV mínimo (abajo)'], ['svPI', '307 PI: SV mínimo', '318 PF exige KSIL y SV bajo estos valores'],
-    ['veta312', '312 Vetas Qz-Moly: % veta mínimo', '%Veta QZ'], ['ts', 'Límite Ts (sulfuros totales)', 'Ts < 1% si ≤ valor'], ['pyPirita', '212 Pirita: Py mínimo', '% de los sulfuros'],
+    ['veta312', '312 Vetas Qz-Moly: % veta mínimo', '%Veta QZ'], ['moMin', 'Mo laboratorio: aviso si molibdenita ausente', '% Mo mayor a'], ['znMin', 'Zn laboratorio: aviso si blenda ausente', '% Zn mayor a'], ['ts', 'Límite Ts (sulfuros totales)', 'Ts < 1% si ≤ valor'], ['pyPirita', '212 Pirita: Py mínimo', '% de los sulfuros'],
   ];
   const modal = $('#modal'); modal.className = 'modal sm';
   modal.innerHTML = `<div class="modal-h"><h3>Reglas y umbrales</h3><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -2657,7 +2676,7 @@ $('#valBulk').addEventListener('click', async () => { const list = VAL._bulk ? V
    Maptik v7 · perfil, compartir, respaldos, fecha automática,
    modo terreno, animaciones y aviso de actualización
    ============================================================ */
-const APP_VER = '8';
+const APP_VER = '9';
 const PROFILE = Object.assign({ nombre: 'B. Tiska', correo: '', wa: '', firma: true }, store.get('profile', {}));
 const saveProfile = () => store.set('profile', PROFILE);
 const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2827,6 +2846,8 @@ valRender = function () { const first = !$('#valKpis').dataset.done; _valRender(
 
 /* ---------- Novedades y aviso de actualización ---------- */
 const NEWS = [
+  'Validar: ahora lee el Excel exportado nuevo, con CuT y As en otra posición y columnas con prefijo (1006_, 1007_…).',
+  'Validar: aviso cuando Mo > 0,2 % y la molibdenita está ausente o vacía, y cuando Zn > 0,25 % y la blenda está ausente o vacía.',
   'Cuenta gratuita: crea tu usuario con correo y contraseña (botón de perfil arriba a la derecha).',
   'Sincronización entre tablet y computador. Funciona sin internet: los cambios se suben solos al reconectar.',
   'Registros, fotos de minerales, colores, práctica, ajustes y hallazgos revisados quedan respaldados en la nube.',
